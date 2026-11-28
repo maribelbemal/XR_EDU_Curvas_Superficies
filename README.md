@@ -11,7 +11,7 @@ Material del Proyecto de Innovación Docente **XR-EDU** (Universidad de Granada)
 | Carpeta | Qué contiene |
 |---|---|
 | `docs/` | Aplicación web (HTML + JavaScript, sin dependencias). Es la carpeta que publica GitHub Pages. |
-| `taller/` | Taller de 2 horas en LaTeX: cuaderno del alumnado, guía docente con solucionario y plantilla de la ficha técnica. |
+| `taller/` | Taller de 2 horas en LaTeX: tres cuadernos de actividades (modelos A, B y C) y la guía docente con las soluciones. |
 | `taller/pdf/` | Los tres documentos ya compilados en PDF. |
 | `tests/` | Pruebas automáticas (`npm test`). |
 
@@ -74,9 +74,8 @@ Para probar en el ordenador sin publicar: `python3 -m http.server 8000 --directo
 
 Están en `taller/` y comparten el estilo `xredu.sty`. Se pueden compilar en Overleaf (sube la carpeta completa) o en local con `pdflatex`. Los PDF ya compilados están en `taller/pdf/`.
 
-- `guia_alumnado.tex`: cuaderno del taller por estaciones (A: Bloque II; B: Bloque III), con tareas de predicción en papel y comprobación con las gafas.
-- `guia_docente.tex`: organización de la sesión, preparación de las gafas, soluciones completas, rúbrica (0,25 puntos) y cuestionario previo y posterior.
-- `ficha_tecnica.tex`: plantilla de 2 páginas que entrega cada subgrupo.
+- `modelo_A.tex`, `modelo_B.tex`, `modelo_C.tex`: cuadernos de actividades, con las mismas 11 actividades sobre objetos distintos. Se generan con `python3 generar_modelos.py`, que también actualiza los enlaces cortos de los códigos QR (`docs/actividades.mjs`).
+- `guia_docente.tex`: organización de la sesión, preparación de las gafas, soluciones de los tres modelos y cuestionario previo y posterior.
 
 ## Pruebas
 

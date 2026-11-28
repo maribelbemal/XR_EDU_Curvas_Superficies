@@ -1,140 +1,80 @@
 \documentclass[11pt]{article}
 \usepackage{xredu}
-\fancyhead[L]{\small\color{xgrey}Taller XR-EDU · Guía docente y solucionario}
+\fancyhead[L]{\small\color{xgrey}Curvas y superficies en realidad mixta · Guía docente}
+\newcommand{\sol}[2]{\begin{solucion}[title={#1}]#2\end{solucion}}
 
 \begin{document}
-\thispagestyle{empty}
-\portada{Taller de realidad mixta: curvas y superficies}{Guía docente y solucionario}
+\portadabase{\textbf{Guía docente y soluciones}\quad{\color{xgrey}·}\quad Modelos A, B y C}
 
 \begin{nota}
-Documento para el profesorado. Contiene la organización de la sesión, la preparación de las gafas, las soluciones del cuaderno del alumnado, la rúbrica de la ficha técnica y un cuestionario previo y posterior. \textbf{No se reparte al alumnado.}
+Documento para el profesorado: organización de la sesión, preparación de las gafas y \textbf{soluciones de las 11 actividades de los modelos A, B y C}. \textbf{No se reparte al alumnado.} Los valores numéricos coinciden con los que muestra la aplicación con «Comprobar mis cálculos»; entre paréntesis, la forma exacta que también indica.
 \end{nota}
 
-\section*{1. Ficha de la actividad}
-\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.2cm}X@{}}
+\section*{1. La actividad}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.6cm}X@{}}
 \toprule
-Asignatura & \asignatura\ (1.º, Grado en Estudios de Arquitectura, unos 60 estudiantes)\\
-Contenidos & Bloque II: curvas y superficies implícitas. Bloque III: curvas y superficies parametrizadas.\\
-Tecnología & 6 gafas Meta Quest 3 en \textbf{realidad mixta} (WebXR \texttt{immersive-ar}): la figura aparece sobre el aula real. Ordenador o proyector como apoyo.\\
-Duración & 1 sesión de 2 horas, grupo completo dividido en 6 subgrupos (uno por gafas).\\
-Modalidad & Actividad voluntaria y extracurricular. Bonificación de hasta 0,25 puntos en los Bloques II y III.\\
-Evidencia & Ficha técnica de validación geométrica (máximo 2 páginas) por subgrupo.\\
-Aplicación & \url{\appurlraw} (código: \texttt{github.com/maribelbemal/XR\_EDU\_Curvas\_Superficies})\\
+Asignatura & \asignatura\ (Grado en Estudios de Arquitectura). Bloques II y III.\\
+Materiales & Tres cuadernos de actividades (modelos A, B y C), con las mismas 11 actividades sobre objetos distintos. La actividad 1 (cónicas del cono) es igual en los tres.\\
+Tecnología & Gafas Meta Quest 3 en realidad mixta (una por equipo); móviles (botón «AR móvil») y ordenadores para el resto del equipo.\\
+Duración & Una sesión de 2 horas.\\
+Organización & Equipos con unas gafas cada uno. Cada equipo trabaja un modelo; conviene que equipos cercanos tengan modelos distintos.\\
+Evidencia & El cuaderno resuelto de cada equipo.\\
+Aplicación & \url{\appurlraw}\\
 \bottomrule
 \end{tabularx}
 
-\subsection*{Resultados de aprendizaje y actividades que los trabajan}
-\begin{tabularx}{\linewidth}{@{}X l@{}}
-\toprule
-Resultado de aprendizaje (ficha del PID) & Actividades\\\midrule
-Calcular e interpretar rectas tangente y normal de curvas planas y el vector tangente y plano normal de curvas dadas como intersección. & A1, A2, B1\\
-Clasificar e identificar espacialmente cuádricas y cónicas degeneradas y no degeneradas mediante sus secciones. & A3, A4, A6\\
-Validar espacialmente el plano tangente, el vector normal y la recta normal de una superficie. & A5, A6, B3, B4\\
-Interpretar el comportamiento local de superficies parametrizadas ($\varphi_u$, $\varphi_v$, curvas coordenadas, elemento de área) y cómo se generan. & B3, B4, B5, B6\\
-Asociar curvatura y torsión con la forma real de una curva; comprender el triedro de Frenet y sus planos como sistema de referencia móvil. & B2, B7\\
-Calcular longitudes de arco. & B1, B2\\
-\bottomrule
-\end{tabularx}
-
-\subsection*{Qué objeto y qué herramienta usa cada actividad}
+\subsection*{Qué trabaja cada actividad}
 \begin{center}\small
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}cll@{}}
 \toprule
-\textbf{Act.} & \textbf{Objeto} & \textbf{Herramientas}\\\midrule
-A1 & Curva implícita plana (folium) & Rectas tangente y normal, punto singular\\
-A2 & Curva implícita en el espacio (Viviani) & Vector tangente $\nabla F\times\nabla G$, plano normal\\
-A3 & Superficies implícitas (cuádricas) & Familia de secciones\\
-A4 & Superficie implícita (cono) & Plano de corte inclinado\\
-A5 & Superficie implícita (elipsoide) & Plano tangente, recta normal\\
-★A6 & Curva intersección (hiperboloide y plano) & Nombres de las superficies\\
-B1 & Curva parametrizada plana (cicloide) & Rectas tangente y normal, longitud de arco\\
-B2 & Curva parametrizada en el espacio (hélice) & Triedro, rectas y planos del triedro, longitud de arco\\
-B3 & Superficie parametrizada general (esfera) & Plano tangente, curvas coordenadas, elemento de área\\
-B4 & Superficie de revolución (toro) & Construcción, plano tangente\\
-B5 & Superficie de traslación (Ej. 6.3.5) & Construcción, punto $P_0$\\
-★B6 & Superficie reglada (hiperboloide) & Construcción, curvas coordenadas\\
-★B7 & Curva parametrizada en el espacio (cúbica) & Triedro\\
+\textbf{Act.} & \textbf{Objeto} & \textbf{Herramientas de la aplicación}\\\midrule
+1 & Cono cortado por planos & Plano de corte inclinado\\
+2 & Curva implícita en el plano & Rectas tangente y normal, punto singular\\
+3 & Cuádrica & Plano de corte, familia de secciones\\
+4 & Superficie implícita & Plano tangente, recta normal\\
+5 & Curva intersección de dos superficies & Vector tangente $\nabla F\times\nabla G$, plano normal\\
+6 & Curva parametrizada en el plano & Rectas tangente y normal, longitud de arco\\
+7 & Curva parametrizada en el espacio & Triedro de Frenet, sus rectas y planos, longitud de arco\\
+8 & Superficie parametrizada & Plano tangente, recta normal, curvas coordenadas, elemento de área\\
+9 & Superficie de traslación & Construcción, $P_0$, plano tangente\\
+10 & Superficie de revolución & Construcción, plano tangente\\
+11 & Superficie reglada & Construcción, generatrices, curvas coordenadas\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\section*{2. Preparación de las gafas (el día anterior)}
+\section*{2. Preparación (el día anterior)}
 \begin{enumerate}[leftmargin=1.5em]
-  \item \textbf{Carga} las 6 gafas y sus mandos. Lleva pilas AA de repuesto.
-  \item \textbf{Actualiza} el sistema y \textbf{Meta Quest Browser}.
-  \item En cada una, abre el navegador, entra en la dirección de la aplicación y \textbf{añádela a marcadores}. La primera vez que pulses \menu{Gafas}, acepta los permisos de realidad mixta y de datos espaciales (sin ellos no funciona \menu{Mesa / suelo / sombra}).
+  \item \textbf{Carga} las gafas y sus mandos; lleva pilas AA de repuesto. \textbf{Actualiza} el sistema y Meta Quest Browser.
+  \item En cada gafa, abre la aplicación, añádela a marcadores y pulsa \menu{Gafas} una vez para aceptar los permisos de realidad mixta y de datos espaciales.
   \item Configura un \textbf{límite estacionario} (trabajo sentado o de pie sin desplazarse).
-  \item \textbf{Prueba completa en una de las gafas}: carga la hélice, abre el triedro, activa un plano de corte en el cono y sitúa un plano tangente. \emph{La aplicación se ha probado en ordenador y con pruebas automáticas, pero aún no en unas Quest 3 reales.} Si algo falla, anótalo y avísame.
-  \item Comprueba que la wifi del aula (eduroam) deja acceder a \texttt{github.io}.
-  \item Prepara toallitas higiénicas, copias del cuaderno (una por subgrupo y una por estudiante, si es posible) y el proyector con la misma aplicación para las explicaciones generales.
+  \item Prueba en un \textbf{móvil Android} y en un \textbf{iPhone} el botón \menu{AR móvil}, y escanea dos o tres códigos QR del cuaderno.
+  \item Comprueba que la wifi del aula deja acceder a \texttt{github.io}.
+  \item Imprime los cuadernos: un modelo por equipo (y una copia por estudiante si es posible). Prepara toallitas y el proyector con la aplicación.
 \end{enumerate}
 
 \begin{nota}
-\textbf{Enlaces directos.} Cada actividad del cuaderno lleva un código QR que abre el ejemplo con la herramienta ya preparada (en el móvil o en el ordenador, y también en el navegador de las gafas si se abre el enlace allí). Para crear enlaces nuevos: prepara la aplicación como quieras (ecuación, parámetros, punto, herramientas) y pulsa \menu{Enlace} en la barra de la derecha; la dirección queda copiada.
+\textbf{Códigos QR.} Cada actividad del cuaderno lleva un QR con un enlace corto (\texttt{?act=A7}, \texttt{?act=B3}\dots) que abre el objeto con la herramienta preparada, sin «Comprobar mis cálculos» marcado. Para crear otros enlaces: prepara la aplicación y pulsa \menu{Enlace} en la barra de la derecha.
 \end{nota}
 
 \section*{3. Desarrollo de la sesión}
 \begin{tabularx}{\linewidth}{@{}l X@{}}
 \toprule
 \textbf{Minuto} & \textbf{Qué hace el profesorado}\\\midrule
-0--10 & Presentación con el proyector: ejes y colores, menú, gestos. Normas de seguridad. Cada subgrupo prueba los mandos (girar, mover, menú).\\
-10--60 & Estación A (subgrupos 1--3) y estación B (subgrupos 4--6). Circula por las mesas. Comprueba que la predicción está escrita \emph{antes} de marcar \menu{Comprobar mis cálculos}.\\
-60--65 & Cambio de estación, limpieza de las gafas y rotación de roles.\\
-65--115 & Segunda estación.\\
-115--120 & Puesta en común: el punto singular del folium (A1), una cónica degenerada (A4), el plano osculador que gira con la hélice (B2) y el área de la esfera con el elemento de área (B3). Explicación de la ficha técnica.\\
+0--10 & Presentación con el proyector: portada, ejes y colores, cómo se elige el objeto, herramientas, \menu{AR móvil}. Normas de seguridad. Cada equipo prueba los mandos.\\
+10--110 & Los equipos trabajan su cuaderno a su ritmo. Circula por las mesas y comprueba que el cálculo está hecho \emph{antes} de marcar \menu{Comprobar mis cálculos}. Recuerda turnar las gafas (10--15 minutos por persona).\\
+110--120 & Puesta en común: las cónicas del cono (act.~1), un punto singular (act.~2), un plano tangente que atraviesa la superficie (act.~4 del modelo C o act.~3 del A), el triedro que gira (act.~7) y una superficie reglada (act.~11).\\
 \bottomrule
 \end{tabularx}
 
-\textbf{Si un subgrupo va lento}, que haga A3 solo con tres superficies y salte B2(d). \textbf{Si va rápido}, que haga las actividades de ampliación (★A6, ★B6, ★B7); A6 y B6 están conectadas: las dos rectas de A6 son generatrices del hiperboloide reglado.
+Si un equipo va lento, puede dejar para casa los apartados (c) y (d). Si va rápido, que compare sus resultados con los de un equipo con otro modelo.
 
 \newpage
 \section*{4. Soluciones}
-Los valores numéricos coinciden con los que muestra la aplicación con \menu{Comprobar mis cálculos}; entre paréntesis, la forma exacta que también indica.
 
-\subsection*{Preparación previa}
-\begin{solucion}
-\textbf{P1.} $\alpha'=(-a\sin t,\ a\cos t,\ b)$, \ $\alpha''=(-a\cos t,\ -a\sin t,\ 0)$, \ $\alpha'''=(a\sin t,\ -a\cos t,\ 0)$,
-\[\|\alpha'\|=\sqrt{a^2+b^2},\qquad \alpha'\times\alpha''=(ab\sin t,\ -ab\cos t,\ a^2),\qquad \|\alpha'\times\alpha''\|=a\sqrt{a^2+b^2}.\]
-\textbf{P2.} Esfera: $(2x,\ 2y,\ 2z)$. \ Elipsoide: $\left(\tfrac{2x}{9},\ \tfrac{y}{2},\ 2z\right)$. \ Cilindro: $(2x-2,\ 2y,\ 0)$.
-
-\textbf{P3.} $\varphi_u=(2\cos u\cos v,\ 2\cos u\sin v,\ -2\sin u)$, \ $\varphi_v=(-2\sin u\sin v,\ 2\sin u\cos v,\ 0)$,
-\[\varphi_u\times\varphi_v=(4\sin^2u\cos v,\ 4\sin^2u\sin v,\ 4\sin u\cos u)=2\sin u\;\varphi(u,v).\]
-\end{solucion}
-
-\subsection*{Estación A}
-\begin{solucion}[title={A1. Folium de Descartes}]
-\textbf{(a)} $\left(\tfrac32\right)^3+\left(\tfrac32\right)^3=\tfrac{27}4=3\cdot\tfrac32\cdot\tfrac32$. \ $\nabla f=(3x^2-3y,\ 3y^2-3x)$, así que $\nabla f(P)=\left(\tfrac94,\ \tfrac94\right)$ y $\|\nabla f(P)\|=\tfrac{9\sqrt2}4\approx\dec{3}{182}$.
-Recta tangente: $\tfrac94(x-\tfrac32)+\tfrac94(y-\tfrac32)=0\iff x+y=3$. \ Recta normal: $x-y=0$.
-
-\textbf{(b)} $\nabla f(0,0)=(0,0)$: la aplicación indica «punto singular». En el origen la curva se cruza consigo misma (un nodo): pasan dos ramas, tangentes a los ejes, y no hay una única recta tangente.
-\end{solucion}
-
-\begin{solucion}[title={A2. Curva de Viviani}]
-\textbf{(a)} $1+1+2=4$ y $0+1=1$. \ $\nabla F(P)=(2,\ 2,\ 2\sqrt2)$, \ $\nabla G(P)=(0,\ 2,\ 0)$,
-\[\nabla F(P)\times\nabla G(P)=(-4\sqrt2,\ 0,\ 4)\approx(-\dec{5}{657};\ 0;\ 4).\]
-Recta tangente: $(x,y,z)=(1,1,\sqrt2)+\lambda(-\sqrt2,\ 0,\ 1)$. \ Plano normal: $-4\sqrt2(x-1)+4(z-\sqrt2)=0\iff z=\sqrt2\,x$.
-
-\textbf{(b)} La curva está en las dos superficies, así que su vector tangente está en los dos planos tangentes: es perpendicular a las dos normales $\nabla F$ y $\nabla G$, y por eso es paralelo a su producto vectorial. La aplicación muestra también la expresión general $\nabla F\times\nabla G=(-4yz,\ 4xz-4z,\ 4y)$.
-\end{solucion}
-
-\begin{solucion}[title={A3. Familias de secciones $z=k$}]
-\begin{center}
-\begin{tabular}{lll}
-\toprule
-Ecuación & Secciones $z=k$ & Cuádrica\\\midrule
-$\tfrac{x^2}{9}+\tfrac{y^2}{4}+z^2=1$ & elipses si $|k|<1$, un punto si $|k|=1$, vacío si $|k|>1$ & elipsoide\\
-$x^2+y^2-z^2=1$ & circunferencias de radio $\sqrt{1+k^2}$ (nunca vacío) & hiperboloide de una hoja\\
-$x^2+y^2-z^2=-1$ & vacío si $|k|<1$, punto si $|k|=1$, circunferencias si $|k|>1$ & hiperboloide de dos hojas\\
-$z=x^2+y^2$ & circunferencias si $k>0$, punto si $k=0$, vacío si $k<0$ & paraboloide elíptico\\
-$z=x^2-y^2$ & hipérbolas $x^2-y^2=k$; dos rectas si $k=0$ & paraboloide hiperbólico\\
-\bottomrule
-\end{tabular}
-\end{center}
-Con la familia $x=k$ se distinguen además los dos hiperboloides (hipérbolas en ambos) del elipsoide (elipses).
-\end{solucion}
-
-\begin{solucion}[title={A4. Secciones del cono por $z=mx+k$}]
-Al sustituir: $x^2+y^2=(mx+k)^2 \iff (1-m^2)\,x^2-2mk\,x+y^2=k^2$.
+\subsection*{Actividad 1 (igual en los tres modelos): cónicas en el cono $x^2+y^2=z^2$}
+\sol{(a), (b) y (c)}{
+Al sustituir $z=mx+k$: \ $x^2+y^2=(mx+k)^2 \iff (1-m^2)\,x^2-2mk\,x+y^2=k^2$.
 \begin{center}
 \begin{tabular}{ccll}
 \toprule
@@ -148,121 +88,223 @@ $2$ & $0$ & $y=\pm\sqrt3\,x$ & dos rectas secantes (hipérbola degenerada)\\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{(b)} Las generatrices del cono tienen pendiente $\pm1$. Si $|m|<1$ el plano corta a todas las generatrices (elipse; circunferencia si $m=0$). Si $|m|=1$ es paralelo a una generatriz (parábola). Si $|m|>1$ corta a las dos hojas (hipérbola). Si el plano pasa por el vértice ($k=0$) salen las versiones degeneradas (con $m=1$, $k=0$, una recta doble).
+(c) Las generatrices tienen pendiente $\pm1$. Si $|m|<1$ el plano corta a todas las generatrices (elipse; circunferencia si $m=0$); si $|m|=1$ es paralelo a una generatriz (parábola); si $|m|>1$ corta a las dos hojas (hipérbola). Si el plano pasa por el vértice ($k=0$) salen las cónicas degeneradas (con $m=1$, $k=0$, una recta doble). Las ecuaciones son la proyección sobre el plano $XY$, que conserva el tipo de cónica.}
 
-\emph{Nota:} las ecuaciones de la tabla son la proyección de la sección sobre el plano $XY$. Una proyección paralela conserva el tipo de cónica, pero no sus medidas.
-\end{solucion}
+% ====================================================================== MODELO A
+\newpage
+\subsection*{Modelo A}
+\sol{A2. Folium de Descartes $x^3+y^3=3xy$, \ $P=\left(\tfrac32,\tfrac32\right)$}{
+$\tfrac{27}8+\tfrac{27}8=\tfrac{27}4=3\cdot\tfrac32\cdot\tfrac32$. \ $\nabla f=(3x^2-3y,\ 3y^2-3x)$, \ $\nabla f(P)=\left(\tfrac94,\tfrac94\right)$, \ $\|\nabla f(P)\|=\tfrac{9\sqrt2}4$.
+Recta tangente: $x+y=3$. \ Recta normal: $y=x$.
+(b) $\nabla f(0,0)=(0,0)$: punto singular. En el origen la curva se cruza consigo misma (nodo); pasan dos ramas, tangentes a los ejes, y no hay una única recta tangente.}
 
-\begin{solucion}[title={A5. Elipsoide}]
-$z_0^2=1-\tfrac49-\tfrac14=\tfrac{11}{36}$, así que $z_0=\tfrac{\sqrt{11}}6\approx\dec{0}{553}$. \ $\nabla F(P)=\left(\tfrac49,\ \tfrac12,\ \tfrac{\sqrt{11}}3\right)\approx(\dec{0}{444};\ \dec{0}{5};\ \dec{1}{106})$.
-\[\text{Plano tangente: } \tfrac49(x-2)+\tfrac12(y-1)+\tfrac{\sqrt{11}}3\left(z-\tfrac{\sqrt{11}}6\right)=0 \iff 8x+9y+6\sqrt{11}\,z=36.\]
-Recta normal: $(x,y,z)=\left(2,1,\tfrac{\sqrt{11}}6\right)+\lambda\,(8,\ 9,\ 6\sqrt{11})$. El elipsoide queda a un lado del plano, que solo lo toca en $P$ (punto elíptico).
-\end{solucion}
-
-\begin{solucion}[title={★ A6. Hiperboloide y plano tangente}]
-$\nabla F(1,0,0)=(2,0,0)$: el plano tangente es $x=1$. La intersección es $y^2=z^2$: \textbf{dos rectas} $(1,s,s)$ y $(1,s,-s)$ contenidas en la superficie. El plano tangente \emph{atraviesa} la superficie (punto hiperbólico). Enlaza con ★B6: son generatrices del hiperboloide, que es doblemente reglado.
-\end{solucion}
-
-\subsection*{Estación B}
-\begin{solucion}[title={B1. Cicloide}]
-\textbf{(a)} $\alpha(\pi/2)=\left(\tfrac\pi2-1,\ 1\right)\approx(\dec{0}{571};\ 1)$, \ $\alpha'(t)=(1-\cos t,\ \sin t)$, \ $\alpha'(\pi/2)=(1,1)$, \ $\|\alpha'(\pi/2)\|=\sqrt2$.
-Recta tangente: $(x-\tfrac\pi2+1)-(y-1)=0\iff x-y=\tfrac\pi2-2$. \ Recta normal: $x+y=\tfrac\pi2$.
-
-\textbf{(b)} $\|\alpha'(t)\|=\sqrt{2-2\cos t}=2\left|\sin\tfrac t2\right|$, así que $L=\displaystyle\int_0^{2\pi}2\sin\tfrac t2\,dt=\Bigl[-4\cos\tfrac t2\Bigr]_0^{2\pi}=8$. La aplicación muestra $\|\alpha'(t)\|=\sqrt{2-2\cos t}$ y $L=8$.
-\end{solucion}
-
-\begin{solucion}[title={B2. Hélice}]
-\textbf{(a)} Con $c=\sqrt{a^2+b^2}$:
-\[\mathbf T=\tfrac1c(-a\sin t,\ a\cos t,\ b),\qquad \mathbf B=\tfrac1c(b\sin t,\ -b\cos t,\ a),\qquad \mathbf N=(-\cos t,\ -\sin t,\ 0),\]
-\[\kappa=\frac{\|\alpha'\times\alpha''\|}{\|\alpha'\|^3}=\frac{a}{a^2+b^2},\qquad \tau=\frac{(\alpha'\times\alpha'')\cdot\alpha'''}{\|\alpha'\times\alpha''\|^2}=\frac{b}{a^2+b^2}.\]
-\textbf{(b)} Con $a=2$, $b=\tfrac12$, $t=\tfrac\pi2$: $\alpha=\left(0,\ 2,\ \tfrac\pi4\right)$, \ $\mathbf T=\tfrac1{\sqrt{17}}(-4,0,1)$, \ $\mathbf N=(0,-1,0)$, \ $\mathbf B=\tfrac1{\sqrt{17}}(1,0,4)$, \ $\kappa=\tfrac8{17}\approx\dec{0}{471}$, \ $\tau=\tfrac2{17}\approx\dec{0}{118}$.
-\begin{center}
-\begin{tabular}{ll}
-\toprule
-Plano osculador (normal $\mathbf B$) & $x+4\left(z-\tfrac\pi4\right)=0\iff x+4z=\pi$\\
-Plano normal (normal $\mathbf T$) & $-4x+\left(z-\tfrac\pi4\right)=0\iff z=4x+\tfrac\pi4$\\
-Plano rectificante (normal $\mathbf N$) & $y=2$\\
-\bottomrule
+\sol{A3. Hiperboloide $x^2+y^2-z^2=1$}{
+\begin{tabular}{lll}
+$z=0$ & $x^2+y^2=1$ & circunferencia de radio 1\\
+$z=1$ & $x^2+y^2=2$ & circunferencia de radio $\sqrt2$\\
+$x=0$ & $y^2-z^2=1$ & hipérbola (eje real en la dirección $y$)\\
+$x=1$ & $y^2=z^2$ & \textbf{dos rectas} $y=\pm z$ (degenerada)\\
+$x=\tfrac32$ & $z^2-y^2=\tfrac54$ & hipérbola (eje real en la dirección $z$)
 \end{tabular}
-\end{center}
-La aplicación escribe los planos con los vectores sin normalizar (por ejemplo, $-2x+\dec{0}{5}(z-\dec{0}{785})=0$ para el plano normal), que son equivalentes.
 
-\textbf{(c)} $\mathbf N$ es siempre horizontal y apunta al eje $z$. El plano osculador gira alrededor del eje con inclinación constante. $\kappa$ y $\tau$ son constantes.
+(b) Secciones $z=k$: circunferencias de radio $\sqrt{1+k^2}$, nunca vacías; secciones $x=k$: hipérbolas. Es un \textbf{hiperboloide de una hoja}. (c) En $x=\pm1$ (y en todo plano tangente) salen dos rectas: el plano $x=1$ es tangente en $(1,0,0)$ y la superficie contiene rectas.}
 
-\textbf{(d)} Con $b=0$: circunferencia de radio $a$, $\kappa=1/a=\dec{0}{5}$, $\tau=0$ (curva plana; el plano osculador ya no gira). Con $b<0$: $\tau<0$, la hélice es levógira.
+\sol{A4. Elipsoide $\tfrac{x^2}9+\tfrac{y^2}4+z^2=1$, \ $P=(2,1,z_0)$}{
+$z_0^2=1-\tfrac49-\tfrac14=\tfrac{11}{36}$, \ $z_0=\tfrac{\sqrt{11}}6\approx\dec{0}{553}$. \ $\nabla F(P)=\left(\tfrac49,\tfrac12,\tfrac{\sqrt{11}}3\right)\approx(\dec{0}{444};\ \dec{0}{5};\ \dec{1}{106})$.
+Plano tangente: $8x+9y+6\sqrt{11}\,z=36$. \ Recta normal: $(x,y,z)=\left(2,1,\tfrac{\sqrt{11}}6\right)+\lambda\,(8,\ 9,\ 6\sqrt{11})$.
+(b) El elipsoide queda a un lado del plano, que solo lo toca en $P$ (punto elíptico).}
 
-\textbf{(e)} $L=\displaystyle\int_0^{2\pi}\sqrt{a^2+b^2}\,dt=2\pi\sqrt{a^2+b^2}=\pi\sqrt{17}\approx\dec{12}{953}$. La aplicación muestra $\|\alpha'(t)\|=\sqrt{a^2+b^2}$ y $L=\pi\sqrt{17}$.
-\end{solucion}
+\sol{A5. Viviani: $x^2+y^2+z^2=4$ y $(x-1)^2+y^2=1$, \ $P=(1,1,\sqrt2)$}{
+$\nabla F(P)=(2,2,2\sqrt2)$, \ $\nabla G(P)=(0,2,0)$, \ $\nabla F\times\nabla G=(-4\sqrt2,\ 0,\ 4)\approx(-\dec{5}{657};\ 0;\ 4)$ (en general, $(-4yz,\ 4xz-4z,\ 4y)$).
+Recta tangente: $(1,1,\sqrt2)+\lambda(-\sqrt2,0,1)$. \ Plano normal: $z=\sqrt2\,x$.
+(b) La curva está en las dos superficies, así que su tangente está en los dos planos tangentes: es perpendicular a $\nabla F$ y a $\nabla G$. (c) Una curva cerrada en forma de ocho que se corta a sí misma en $(2,0,0)$, donde el cilindro es tangente a la esfera.}
 
-\begin{solucion}[title={B3. Esfera de radio 2}]
-\textbf{(a)} $P=\left(\tfrac{\sqrt6}2,\ \tfrac{\sqrt6}2,\ 1\right)\approx(\dec{1}{225};\ \dec{1}{225};\ 1)$, \ $\varphi_u=\left(\tfrac{\sqrt2}2,\ \tfrac{\sqrt2}2,\ -\sqrt3\right)$, \ $\varphi_v=\left(-\tfrac{\sqrt6}2,\ \tfrac{\sqrt6}2,\ 0\right)$,
-\ $\varphi_u\times\varphi_v=\left(\tfrac{3\sqrt2}2,\ \tfrac{3\sqrt2}2,\ \sqrt3\right)\approx(\dec{2}{121};\ \dec{2}{121};\ \dec{1}{732})$. Plano tangente: $\tfrac{\sqrt6}2\,x+\tfrac{\sqrt6}2\,y+z=4$.
+\sol{A6. Cicloide $\alpha(t)=(t-\sin t,\ 1-\cos t)$, \ $t_0=\pi/2$}{
+$\alpha(t_0)=\left(\tfrac\pi2-1,\ 1\right)\approx(\dec{0}{571};\ 1)$, \ $\alpha^\prime(t)=(1-\cos t,\ \sin t)$, \ $\alpha^\prime(t_0)=(1,1)$, \ $\|\alpha^\prime(t_0)\|=\sqrt2$.
+Recta tangente: $x-y=\tfrac\pi2-2$. \ Recta normal: $x+y=\tfrac\pi2$.
+(b) $\|\alpha^\prime(t)\|=\sqrt{2-2\cos t}=2\sin\tfrac t2$ en $[0,2\pi]$; \ $L=\bigl[-4\cos\tfrac t2\bigr]_0^{2\pi}=8$.
+(c) $\alpha^\prime(t)=0$ en $t=2k\pi$: son los puntos en que el punto de la rueda toca el suelo; la curva tiene un pico (cúspide).}
 
-\textbf{(b)} $v=v_0$ es un \emph{meridiano} (su vector tangente es $\varphi_u$) y $u=u_0$ es un \emph{paralelo} (su vector tangente es $\varphi_v$). Las dos curvas pasan por $P$ y están en la esfera, así que sus tangentes generan el plano tangente.
+\sol{A7. Hélice $\alpha(t)=\left(2\cos t,\ 2\sin t,\ \tfrac t2\right)$, \ $t_0=\pi/2$}{
+$\alpha(t_0)=\left(0,2,\tfrac\pi4\right)$, \ $\alpha^\prime=(-2,0,\tfrac12)$, \ $\alpha^{\prime\prime}=(0,-2,0)$, \ $\alpha^{\prime\prime\prime}=(2,0,0)$, \ $\alpha^\prime\times\alpha^{\prime\prime}=(1,0,4)$.
+$\mathbf T=\tfrac1{\sqrt{17}}(-4,0,1)$, \ $\mathbf N=(0,-1,0)$, \ $\mathbf B=\tfrac1{\sqrt{17}}(1,0,4)$, \ $\kappa=\tfrac8{17}\approx\dec{0}{471}$, \ $\tau=\tfrac2{17}\approx\dec{0}{118}$.
+Planos: osculador $x+4z=\pi$; \ normal $z=4x+\tfrac\pi4$; \ rectificante $y=2$.
+(c) $\kappa$ y $\tau$ son constantes; \vecN\ es horizontal y apunta al eje $z$; el plano osculador gira con inclinación constante.
+(d) $L=2\pi\sqrt{4+\tfrac14}=\pi\sqrt{17}\approx\dec{12}{953}$.}
 
-\textbf{(c)} $\|\varphi_u\times\varphi_v\|=4|\sin u|=4\sin u$ en $[0,\pi]$; en el punto, $2\sqrt3\approx\dec{3}{464}$. Área: $\displaystyle\int_0^{2\pi}\!\!\int_0^{\pi}4\sin u\,du\,dv=16\pi=4\pi\cdot2^2$.
+\sol{A8. Esfera $\varphi(u,v)=(2\sin u\cos v,\ 2\sin u\sin v,\ 2\cos u)$, \ $(u_0,v_0)=\left(\tfrac\pi3,\tfrac\pi4\right)$}{
+$P=\left(\tfrac{\sqrt6}2,\tfrac{\sqrt6}2,1\right)$, \ $\varphi_u=\left(\tfrac{\sqrt2}2,\tfrac{\sqrt2}2,-\sqrt3\right)$, \ $\varphi_v=\left(-\tfrac{\sqrt6}2,\tfrac{\sqrt6}2,0\right)$, \ $\varphi_u\times\varphi_v=\left(\tfrac{3\sqrt2}2,\tfrac{3\sqrt2}2,\sqrt3\right)=\sqrt3\,P$.
+Plano tangente: $\tfrac{\sqrt6}2x+\tfrac{\sqrt6}2y+z=4$. \ Recta normal: $P+\lambda P$ (pasa por el centro).
+(b) $v=v_0$: meridiano (tangente $\varphi_u$); $u=u_0$: paralelo (tangente $\varphi_v$). (c) $\|\varphi_u\times\varphi_v\|=4\sin u$; \ área $=\int_0^{2\pi}\!\int_0^\pi4\sin u\,du\,dv=16\pi$. (d) En $u=0$, $\varphi_v=0$: la parametrización es singular en el polo, pero la esfera es regular (plano tangente $z=2$).}
 
-\textbf{(d)} En $u=0$ se anula $\varphi_v$ y la aplicación indica «punto singular». La esfera es regular en el polo (plano tangente $z=2$): el problema es de la \emph{parametrización}.
-\end{solucion}
+\sol{A9. Traslación: $\alpha(u)=(0,u,-u^2)$, \ $\beta(v)=(v,0,v^2)$}{
+$P_0=\alpha(0)=\beta(0)=(0,0,0)$; \ $\varphi(u,v)=(v,\ u,\ v^2-u^2)$, es decir, $z=x^2-y^2$: \textbf{paraboloide hiperbólico}.
+(b) $\varphi_u\times\varphi_v=(2v,\ -2u,\ -1)$; en $(1,1)$: $P=(1,1,0)$, normal $(2,-2,-1)$, plano tangente $2x-2y-z=0$.
+(c) La superficie es la parábola $\beta$ desplazada sin girar a lo largo de la parábola $\alpha$ (y al revés).}
 
-\begin{solucion}[title={B4. Toro}]
-$\varphi(u,v)=\bigl((R+r\cos u)\cos v,\ (R+r\cos u)\sin v,\ r\sin u\bigr)$, con $\varphi_u=(-r\sin u\cos v,\ -r\sin u\sin v,\ r\cos u)$ y $\varphi_v=\bigl(-(R+r\cos u)\sin v,\ (R+r\cos u)\cos v,\ 0\bigr)$:
-\[\varphi_u\times\varphi_v=-r\,(R+r\cos u)\,(\cos u\cos v,\ \cos u\sin v,\ \sin u).\]
-La normal es vertical cuando $\cos u=0$: $u=\tfrac\pi2$ (circunferencia superior, $z=r$) y $u=\tfrac{3\pi}2$ (inferior, $z=-r$). Allí el plano tangente es horizontal. Con $R=2$, $r=\dec{0}{7}$ y $u_0=\tfrac\pi2$ la aplicación muestra $\varphi_u\times\varphi_v=(0;\ 0;\ -\dec{1}{4})$. El elemento de área es $r(R+r\cos u)$ (la aplicación lo da desarrollado dentro de la raíz).
-\end{solucion}
+\sol{A10. Revolución: $\alpha(u)=(2+\cos u,\ 0,\ \sin u)$ (toro)}{
+$\varphi(u,v)=\bigl((2+\cos u)\cos v,\ (2+\cos u)\sin v,\ \sin u\bigr)$; \ $\left(\sqrt{x^2+y^2}-2\right)^2+z^2=1$.
+(b) $\varphi_u\times\varphi_v=-(2+\cos u)\,(\cos u\cos v,\ \cos u\sin v,\ \sin u)$; en $\left(\tfrac\pi2,\tfrac\pi4\right)$: $P=(\sqrt2,\sqrt2,1)$, normal $(0,0,-2)$, plano tangente $z=1$.
+(c) La normal es vertical si $\cos u=0$: circunferencias superior ($z=1$) e inferior ($z=-1$); allí el plano tangente es horizontal.}
 
-\begin{solucion}[title={B5. Superficie de traslación (Ej. 6.3.5)}]
-$\alpha(0)=\beta(0)=(0,0,0)$, así que $P_0=(0,0,0)$ y $\varphi(u,v)=(v,\ u,\ -u^2+v^2)$. Con $x=v$, $y=u$: $z=x^2-y^2$, un \textbf{paraboloide hiperbólico}. Además $\varphi_u\times\varphi_v=(2v,\ -2u,\ -1)$, que nunca se anula: la superficie es regular.
-\end{solucion}
+\sol{A11. Reglada: $\alpha(u)=(\cos u,\sin u,0)$, \ $g(u)=(-\sin u,\cos u,1)$}{
+$\varphi(u,v)=(\cos u-v\sin u,\ \sin u+v\cos u,\ v)$; \ $x^2+y^2=1+v^2=1+z^2$.
+(b) Por $(1,0,0)$ ($u=0$) pasa la generatriz $(1,\ v,\ v)$: $x=1$, $y=z$. En ese punto $\varphi_u\times\varphi_v=(1,0,0)$: plano tangente $x=1$, que contiene a la generatriz (siempre ocurre, porque $\varphi_v=g$ es tangente).
+(c) La otra es $(1,\ v,\ -v)$, de la familia $g(u)=(\sin u,-\cos u,1)$: el hiperboloide es doblemente reglado.}
 
-\begin{solucion}[title={★ B6. Hiperboloide reglado}]
-$x=\cos u-v\sin u$, $y=\sin u+v\cos u$, $z=v$: \ $x^2+y^2=1+v^2=1+z^2$. Por $(1,0,0)$ ($u=0$) pasa la generatriz $(1,\ v,\ v)$, es decir, la recta $x=1$, $y=z$: una de las dos rectas de A6. La otra ($y=-z$) es una generatriz de la otra familia, con $g(u)=(\sin u,\ -\cos u,\ 1)$.
-\end{solucion}
+% ====================================================================== MODELO B
+\newpage
+\subsection*{Modelo B}
+\sol{B2. Cardioide $(x^2+y^2-x)^2=x^2+y^2$, \ $P=(0,1)$}{
+$(0+1-0)^2=1$. \ $\nabla f=\bigl(2(x^2+y^2-x)(2x-1)-2x,\ \ 4y(x^2+y^2-x)-2y\bigr)$, \ $\nabla f(P)=(-2,2)$, \ $\|\nabla f(P)\|=2\sqrt2$.
+Recta tangente: $y=x+1$. \ Recta normal: $x+y=1$.
+(b) $\nabla f(0,0)=(0,0)$: punto singular. En el origen la cardioide tiene un pico (cúspide): no hay una única recta tangente.}
 
-\begin{solucion}[title={★ B7. Cúbica alabeada}]
-$\alpha'(0)=(1,0,0)$, \ $\alpha''(0)=(0,2,0)$, \ $\alpha'''(0)=(0,0,6)$, \ $\alpha'\times\alpha''=(0,0,2)$: \ $\kappa(0)=2$ y $\tau(0)=\tfrac{12}{4}=3$.
-En general $\kappa(t)=\dfrac{2\sqrt{9t^4+9t^2+1}}{(1+4t^2+9t^4)^{3/2}}$ y $\tau(t)=\dfrac{3}{9t^4+9t^2+1}$: no son constantes y las dos son máximas en $t=0$.
-\end{solucion}
+\sol{B3. Paraboloide hiperbólico $z=x^2-y^2$}{
+\begin{tabular}{lll}
+$z=1$ & $x^2-y^2=1$ & hipérbola (eje real en la dirección $x$)\\
+$z=0$ & $(x-y)(x+y)=0$ & \textbf{dos rectas} $y=\pm x$ (degenerada)\\
+$z=-1$ & $y^2-x^2=1$ & hipérbola (eje real en la dirección $y$)\\
+$x=0$ & $z=-y^2$ & parábola hacia abajo\\
+$x=1$ & $z=1-y^2$ & parábola hacia abajo
+\end{tabular}
 
-\section*{5. Errores frecuentes y cómo reconducirlos}
+(b) Secciones $z=k$: hipérbolas que cambian de orientación al pasar por $k=0$; secciones $x=k$: parábolas. Es un \textbf{paraboloide hiperbólico} (silla de montar). (c) En $z=0$, plano tangente en el origen, salen dos rectas.}
+
+\sol{B4. Paraboloide $z=x^2+y^2$, \ $P=(1,1,2)$}{
+$1+1=2$. Con $F=x^2+y^2-z$: \ $\nabla F(P)=(2,2,-1)$ (la aplicación usa $F=z-x^2-y^2$ y muestra el opuesto, $(-2,-2,1)$).
+Plano tangente: $2x+2y-z=2$. \ Recta normal: $(1,1,2)+\lambda(2,2,-1)$.
+(b) El plano queda por debajo de la superficie y solo la toca en $P$ (punto elíptico).}
+
+\sol{B5. Cilindro $x^2+y^2=1$ y plano $z=x+y$, \ $P=(1,0,1)$}{
+$\nabla F(P)=(2,0,0)$, \ $\nabla G(P)=(-1,-1,1)$ (con $G=z-x-y$), \ $\nabla F\times\nabla G=(0,-2,-2)$.
+Recta tangente: $(1,0,1)+\lambda(0,1,1)$. \ Plano normal: $y+z=1$.
+(c) Una \textbf{elipse}: es plana, porque está contenida en el plano $z=x+y$.}
+
+\sol{B6. Astroide $\alpha(t)=(\cos^3t,\ \sin^3t)$, \ $t_0=\pi/4$}{
+$\alpha(t_0)=\left(\tfrac{\sqrt2}4,\tfrac{\sqrt2}4\right)\approx(\dec{0}{354};\ \dec{0}{354})$, \ $\alpha^\prime(t)=(-3\cos^2t\sin t,\ 3\sin^2t\cos t)$, \ $\alpha^\prime(t_0)=\left(-\tfrac{3\sqrt2}4,\tfrac{3\sqrt2}4\right)$, \ $\|\alpha^\prime(t_0)\|=\tfrac32$.
+Recta tangente: $x+y=\tfrac{\sqrt2}2$. \ Recta normal: $y=x$.
+(b) $\|\alpha^\prime(t)\|=3|\sin t\cos t|$; \ $L=\int_0^{\pi/2}3\sin t\cos t\,dt=\tfrac32$; la curva entera mide $6$.
+(c) $\alpha^\prime(t)=0$ en $t=k\pi/2$: los cuatro picos $(\pm1,0)$ y $(0,\pm1)$. Allí $\alpha^\prime$ no da la dirección de la tangente: la curva tiene una cúspide.}
+
+\sol{B7. Curva $\alpha(t)=\left(t,\ t^2,\ \tfrac23t^3\right)$, \ $t_0=1$}{
+$\alpha(1)=\left(1,1,\tfrac23\right)$, \ $\alpha^\prime=(1,2,2)$, \ $\alpha^{\prime\prime}=(0,2,4)$, \ $\alpha^{\prime\prime\prime}=(0,0,4)$, \ $\alpha^\prime\times\alpha^{\prime\prime}=(4,-4,2)$.
+$\mathbf T=\tfrac13(1,2,2)$, \ $\mathbf B=\tfrac13(2,-2,1)$, \ $\mathbf N=\mathbf B\times\mathbf T=\tfrac13(-2,-1,2)$, \ $\kappa=\tfrac{6}{27}=\tfrac29$, \ $\tau=\tfrac{8}{36}=\tfrac29$.
+Planos: osculador $2x-2y+z=\tfrac23$; \ normal $x+2y+2z=\tfrac{13}3$; \ rectificante $2x+y-2z=\tfrac53$.
+(c) En general $\kappa(t)=\tau(t)=\dfrac{2}{(1+2t^2)^2}$: no son constantes, pero siempre son iguales (el cociente $\tau/\kappa$ es constante: es una hélice generalizada).
+(d) $\|\alpha^\prime(t)\|=1+2t^2$, así que $L=\int_0^1(1+2t^2)\,dt=\tfrac53$.}
+
+\sol{B8. Cilindro $\varphi(u,v)=(\cos u,\ \sin u,\ v)$, \ $(u_0,v_0)=\left(\tfrac\pi4,1\right)$}{
+$P=\left(\tfrac{\sqrt2}2,\tfrac{\sqrt2}2,1\right)$, \ $\varphi_u=\left(-\tfrac{\sqrt2}2,\tfrac{\sqrt2}2,0\right)$, \ $\varphi_v=(0,0,1)$, \ $\varphi_u\times\varphi_v=\left(\tfrac{\sqrt2}2,\tfrac{\sqrt2}2,0\right)$.
+Plano tangente: $x+y=\sqrt2$. \ Recta normal: $P+\lambda(1,1,0)$ (horizontal, corta al eje).
+(b) $u=u_0$: rectas verticales (generatrices); $v=v_0$: circunferencias horizontales. (c) $\|\varphi_u\times\varphi_v\|=1$; área $=2\pi\cdot3=6\pi$. (d) Nunca se anula; la normal es horizontal y perpendicular al eje.}
+
+\sol{B9. Traslación: $\alpha(u)=(u,0,u^2)$, \ $\beta(v)=(0,v,0)$}{
+$P_0=(0,0,0)$; \ $\varphi(u,v)=(u,\ v,\ u^2)$, es decir, $z=x^2$: \textbf{cilindro parabólico}.
+(b) $\varphi_u\times\varphi_v=(-2u,\ 0,\ 1)$; en $(1,1)$: $P=(1,1,1)$, plano tangente $z=2x-1$.
+(c) La parábola $\alpha$ se desplaza sin girar a lo largo de la recta $\beta$ (el eje $y$).}
+
+\sol{B10. Revolución: $\alpha(u)=(u,0,u^2)$ (paraboloide)}{
+$\varphi(u,v)=(u\cos v,\ u\sin v,\ u^2)$; \ $z=x^2+y^2$.
+(b) $\varphi_u\times\varphi_v=(-2u^2\cos v,\ -2u^2\sin v,\ u)$; en $(1,0)$: $P=(1,0,1)$, plano tangente $z=2x-1$.
+(c) En $u=0$ se anula: es un problema de la parametrización (todos los $v$ dan el vértice). La superficie es regular allí, con plano tangente $z=0$.}
+
+\sol{B11. Reglada: $\alpha(u)=(0,0,u)$, \ $g(u)=(\cos u,\sin u,0)$ (helicoide)}{
+$\varphi(u,v)=(v\cos u,\ v\sin u,\ u)$: con $z=u$, \ $x\sin z-y\cos z=0$.
+(b) Por $\left(\tfrac12,0,0\right)$ ($u=0$, $v=\tfrac12$) pasa la generatriz $(v,0,0)$: el eje $x$. Allí $\varphi_u\times\varphi_v=\left(0,1,-\tfrac12\right)$ y el plano tangente es $2y-z=0$, que contiene al eje $x$.
+(c) Escaleras de caracol, rampas helicoidales y algunas cubiertas.}
+
+% ====================================================================== MODELO C
+\newpage
+\subsection*{Modelo C}
+\sol{C2. Cúbica $y^2=x^3+x^2$, \ $P=(3,6)$}{
+$36=27+9$. Con $f=y^2-x^3-x^2$: \ $\nabla f=(-3x^2-2x,\ 2y)$, \ $\nabla f(P)=(-33,12)$, \ $\|\nabla f(P)\|=3\sqrt{137}$.
+Recta tangente: $11x-4y=9$. \ Recta normal: $4x+11y=78$.
+(b) $\nabla f(0,0)=(0,0)$: punto singular. La curva se cruza consigo misma (nodo), con tangentes $y=\pm x$; entre $x=-1$ y $x=0$ forma un lazo.}
+
+\sol{C3. Hiperboloide $x^2+y^2-z^2=-1$}{
+\begin{tabular}{lll}
+$z=0$ & $x^2+y^2=-1$ & vacío\\
+$z=1$ & $x^2+y^2=0$ & \textbf{un punto} $(0,0,1)$ (degenerada)\\
+$z=2$ & $x^2+y^2=3$ & circunferencia de radio $\sqrt3$\\
+$x=0$ & $z^2-y^2=1$ & hipérbola (eje real en la dirección $z$)\\
+$x=2$ & $z^2-y^2=5$ & hipérbola (eje real en la dirección $z$)
+\end{tabular}
+
+(b) No hay puntos con $|z|<1$; secciones $x=k$: hipérbolas. Es un \textbf{hiperboloide de dos hojas}. (c) En $z=\pm1$ (planos tangentes en los vértices) sale un punto; con $|k|<1$, vacío.}
+
+\sol{C4. Hiperboloide $x^2+y^2-z^2=1$, \ $P=(1,1,1)$}{
+$1+1-1=1$. \ $\nabla F(P)=(2,2,-2)$. Plano tangente: $x+y-z=1$. \ Recta normal: $(1,1,1)+\lambda(1,1,-1)$.
+(b) El plano \textbf{atraviesa} la superficie (punto hiperbólico). Sustituyendo $z=x+y-1$: \ $(x-1)(y-1)=0$: la intersección son \textbf{dos rectas}, $x=1,\ z=y$ \ y \ $y=1,\ z=x$.}
+
+\sol{C5. Dos cilindros $y^2+z^2=1$ y $x^2+z^2=1$, \ $P=\left(\tfrac35,\tfrac35,\tfrac45\right)$}{
+$\nabla F(P)=\left(0,\tfrac65,\tfrac85\right)$, \ $\nabla G(P)=\left(\tfrac65,0,\tfrac85\right)$, \ $\nabla F\times\nabla G=\left(\tfrac{48}{25},\tfrac{48}{25},-\tfrac{36}{25}\right)=\tfrac{12}{25}(4,4,-3)$.
+Recta tangente: $P+\lambda(4,4,-3)$. \ Plano normal: $4x+4y-3z=\tfrac{12}5$.
+(c) Restando las ecuaciones: $y^2=x^2$, es decir, $y=\pm x$. La intersección son \textbf{dos elipses}, una en cada plano $y=x$ e $y=-x$: son curvas planas.}
+
+\sol{C6. Cardioide $\alpha(t)=(2\cos t-\cos2t,\ 2\sin t-\sin2t)$, \ $t_0=\pi/2$}{
+$\alpha(t_0)=(1,2)$, \ $\alpha^\prime(t)=(-2\sin t+2\sin2t,\ 2\cos t-2\cos2t)$, \ $\alpha^\prime(t_0)=(-2,2)$, \ $\|\alpha^\prime(t_0)\|=2\sqrt2$.
+Recta tangente: $x+y=3$. \ Recta normal: $y=x+1$.
+(b) $\|\alpha^\prime(t)\|^2=8-8\cos t=16\sin^2\tfrac t2$; \ $L=\int_0^{2\pi}4\sin\tfrac t2\,dt=16$.
+(c) $\alpha^\prime(0)=(0,0)$: en el punto $(1,0)$ la curva tiene un pico (cúspide).}
+
+\sol{C7. Hélice $\alpha(t)=(3\cos t,\ 3\sin t,\ 4t)$, \ $t_0=0$}{
+$\alpha(0)=(3,0,0)$, \ $\alpha^\prime=(0,3,4)$, \ $\alpha^{\prime\prime}=(-3,0,0)$, \ $\alpha^{\prime\prime\prime}=(0,-3,0)$, \ $\alpha^\prime\times\alpha^{\prime\prime}=(0,-12,9)$.
+$\mathbf T=\tfrac15(0,3,4)$, \ $\mathbf N=(-1,0,0)$, \ $\mathbf B=\tfrac15(0,-4,3)$, \ $\kappa=\tfrac{15}{125}=\tfrac3{25}$, \ $\tau=\tfrac{36}{225}=\tfrac4{25}$.
+Planos: osculador $-4y+3z=0$; \ normal $3y+4z=0$; \ rectificante $x=3$.
+(c) $\kappa$ y $\tau$ constantes; el plano osculador gira alrededor del eje con inclinación constante.
+(d) $\|\alpha^\prime\|=5$, \ $L=10\pi$.}
+
+\sol{C8. Cono $\varphi(u,v)=(v\cos u,\ v\sin u,\ v)$, \ $(u_0,v_0)=(0,1)$}{
+$P=(1,0,1)$, \ $\varphi_u=(0,1,0)$, \ $\varphi_v=(1,0,1)$, \ $\varphi_u\times\varphi_v=(1,0,-1)$ (en general $(v\cos u,\ v\sin u,\ -v)$).
+Plano tangente: $x=z$. \ Recta normal: $(1,0,1)+\lambda(1,0,-1)$.
+(b) $u=u_0$: generatrices (rectas por el vértice); $v=v_0$: circunferencias horizontales. (c) $\|\varphi_u\times\varphi_v\|=\sqrt2\,|v|$; \ área $=\int_0^{2\pi}\!\int_0^2\sqrt2\,v\,dv\,du=4\sqrt2\,\pi$.
+(d) En $v=0$ se anula y, en este caso, la superficie tampoco tiene plano tangente: el vértice es un punto singular del cono.}
+
+\sol{C9. Traslación: $\alpha(u)=(0,2\cos u,2\sin u)$, \ $\beta(v)=(v,2,0)$}{
+$P_0=\alpha(0)=\beta(0)=(0,2,0)$; \ $\varphi(u,v)=(v,\ 2\cos u,\ 2\sin u)$: \ $y^2+z^2=4$, $z\ge0$: medio \textbf{cilindro} (bóveda de cañón).
+(b) $\varphi_u\times\varphi_v=(0,\ 2\cos u,\ 2\sin u)$; en $\left(\tfrac\pi2,1\right)$: $P=(1,0,2)$, plano tangente $z=2$.
+(c) El arco semicircular $\alpha$ se desplaza sin girar a lo largo de la recta $\beta$.}
+
+\sol{C10. Revolución: $\alpha(u)=(\cosh u,0,u)$ (catenoide)}{
+$\varphi(u,v)=(\cosh u\cos v,\ \cosh u\sin v,\ u)$; \ $x^2+y^2=\cosh^2z$.
+(b) $\varphi_u\times\varphi_v=(-\cosh u\cos v,\ -\cosh u\sin v,\ \cosh u\sinh u)$; en $(0,0)$: $P=(1,0,0)$, plano tangente $x=1$.
+(c) La cintura es $u=0$: la circunferencia $x^2+y^2=1$, $z=0$. Allí la normal es horizontal y los planos tangentes son verticales.}
+
+\sol{C11. Reglada: $\alpha(u)=(u,u,0)$, \ $g(u)=(1,-1,4u)$}{
+$\varphi(u,v)=(u+v,\ u-v,\ 4uv)$; \ $x^2-y^2=4uv=z$.
+(b) Por el origen ($u=0$) pasa la generatriz $(v,-v,0)$: la recta $y=-x$, $z=0$. Allí $\varphi_u\times\varphi_v=(0,0,-2)$ y el plano tangente es $z=0$, que la contiene.
+(c) La otra es $y=x$, $z=0$: en el plano tangente $z=0$, \ $x^2-y^2=(x-y)(x+y)=0$ da las dos rectas.}
+
+\section*{5. Errores frecuentes}
 \begin{itemize}
-  \item \textbf{Confundir los ejes.} Recuerda los colores (\textcolor{xaxisx}{x rojo}, \textcolor{xaxisy}{y verde}, \textcolor{xaxisz}{z azul}) y que las flechas marcan el sentido positivo. El sistema es dextrógiro, como en clase.
-  \item \textbf{Mirar los valores antes de predecir.} Pide que la predicción esté escrita antes de marcar \menu{Comprobar mis cálculos}.
-  \item \textbf{Buscar la opción «explícita».} No hay: una superficie $z=f(x,y)$ se escribe tal cual en \menu{Superficies} $\to$ \menu{Implícitas} (se interpreta como $z-f(x,y)=0$), y una curva $y=f(x)$ en \menu{Curvas} $\to$ \menu{Implícitas} $\to$ \menu{En el plano}.
-  \item \textbf{El punto de A5 sale en la mitad inferior.} La aplicación conserva $x_0$ e $y_0$ y busca $z_0$ cerca del valor anterior. Pulsando $-$ en $z_0$ hasta valores negativos se pasa a la otra mitad, y pulsando $+$ se vuelve.
-  \item \textbf{Mareo o fatiga visual.} Turnos cortos con las gafas y trabajo sentado.
+  \item \textbf{Confundir los ejes.} \textcolor{xaxisx}{$x$ rojo}, \textcolor{xaxisy}{$y$ verde}, \textcolor{xaxisz}{$z$ azul}; el sistema es dextrógiro.
+  \item \textbf{Mirar antes de calcular.} Pide que el cálculo esté escrito antes de marcar \menu{Comprobar mis cálculos}.
+  \item \textbf{Signo del gradiente.} La aplicación escribe $F$ como «lado izquierdo menos lado derecho»; con $z=x^2+y^2$ toma $F=z-x^2-y^2$. El plano tangente es el mismo.
+  \item \textbf{Planos con otros coeficientes.} La aplicación escribe los planos con los vectores sin normalizar ni simplificar; son equivalentes a los de esta guía.
+  \item \textbf{El punto sale en la otra mitad} de una superficie implícita: pulsa $+$ o $-$ en $z_0$.
+  \item \textbf{Mareo o fatiga visual.} Turnos cortos con las gafas.
 \end{itemize}
 
-\newpage
-\section*{6. Rúbrica de la ficha técnica (máximo 0,25 puntos)}
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|c|}
-\hline\rowcolor{xtealsoft}
-\textbf{Criterio} & \textbf{Completo} & \textbf{Parcial} & \textbf{Insuficiente} & \textbf{Máx.}\\\hline
-Cálculo analítico & Secciones, plano tangente, $\varphi_u\times\varphi_v$, $\mathbf T,\mathbf N,\mathbf B,\kappa,\tau$ correctos y justificados. & Errores aislados o falta de justificación. & Cálculos ausentes o con errores conceptuales. & 0,10\\\hline
-Validación con la aplicación & Compara cada predicción con lo observado, con capturas o valores numéricos, y explica las discrepancias. & Compara solo una parte o sin evidencias. & No hay comparación. & 0,08\\\hline
-Interpretación geométrica & Explica con sus palabras (cónicas degeneradas, punto elíptico o hiperbólico, significado de $\kappa$ y $\tau$\dots). & Interpretación superficial. & Sin interpretación. & 0,05\\\hline
-Presentación & Clara, como máximo 2 páginas, con notación correcta. & Algo desordenada o más larga. & Ilegible o incompleta. & 0,02\\\hline
-\multicolumn{4}{|r|}{\textbf{Total}} & \textbf{0,25}\\\hline
-\end{tabularx}
-
-\section*{7. Cuestionario previo y posterior}
-Mismas preguntas al principio de la sesión (o en PRADO la semana anterior) y una semana después, para medir el impacto. Las respuestas correctas van en \textbf{negrita}.
+\section*{6. Cuestionario previo y posterior}
+Mismas preguntas antes de la sesión y una semana después. Las respuestas correctas van en \textbf{negrita}.
 \begin{enumerate}[leftmargin=1.5em]
   \item La sección del cono $x^2+y^2=z^2$ con el plano $z=x+1$ es: \ (a) una elipse \ \textbf{(b) una parábola} \ (c) una hipérbola \ (d) dos rectas.
-  \item La sección del hiperboloide $x^2+y^2-z^2=1$ con el plano $x=1$ es: \ (a) una hipérbola \ (b) una circunferencia \ \textbf{(c) dos rectas} \ (d) un punto.
   \item El plano tangente a $F(x,y,z)=0$ en un punto regular $P$ es: \ \textbf{(a) perpendicular a $\nabla F(P)$} \ (b) paralelo a $\nabla F(P)$ \ (c) el plano $z=F(P)$ \ (d) siempre horizontal.
-  \item En la esfera $\varphi(u,v)=(\sin u\cos v,\sin u\sin v,\cos u)$, en $u=0$ se cumple $\varphi_u\times\varphi_v=\mathbf 0$ porque: \ (a) la esfera no tiene plano tangente en el polo \ \textbf{(b) la parametrización es singular en ese punto} \ (c) $\varphi_u=\mathbf 0$ \ (d) el polo no pertenece a la esfera.
-  \item En la hélice $(a\cos t,a\sin t,bt)$ el vector normal $\mathbf N$: \ (a) es vertical \ \textbf{(b) es horizontal y apunta al eje $z$} \ (c) es tangente a la curva \ (d) cambia de sentido en cada vuelta.
+  \item El vector tangente a la curva $F=0,\ G=0$ es paralelo a: \ (a) $\nabla F+\nabla G$ \ \textbf{(b) $\nabla F\times\nabla G$} \ (c) $\nabla F$ \ (d) $\nabla G$.
+  \item En la esfera parametrizada, en el polo $\varphi_u\times\varphi_v=\mathbf 0$ porque: \ (a) la esfera no tiene plano tangente \ \textbf{(b) la parametrización es singular} \ (c) $\varphi_u=\mathbf 0$ \ (d) el polo no está en la esfera.
   \item Si la torsión de una curva es nula en todos sus puntos, la curva: \ (a) es una recta \ \textbf{(b) está contenida en un plano} \ (c) es una hélice \ (d) tiene curvatura nula.
+  \item Una superficie reglada es: \ (a) una superficie de revolución \ \textbf{(b) una unión de rectas} \ (c) una superficie plana \ (d) un cilindro.
 \end{enumerate}
-\textbf{Solo en el cuestionario posterior} (escala de 1 a 5): (i) «Ver la figura en 3D me ayudó a entender las secciones de las cuádricas». (ii) «Ver el triedro de Frenet moviéndose me ayudó a entender $\mathbf T$, $\mathbf N$ y $\mathbf B$». (iii) «Recomendaría repetir la actividad». Añade una pregunta abierta: «¿Qué mejorarías?».
+\textbf{Solo en el cuestionario posterior} (de 1 a 5): «Ver la figura en el espacio me ayudó a entender el cálculo», «Recomendaría repetir la actividad». Y una pregunta abierta: «¿Qué mejorarías?».
 
-\section*{8. Plan B y limitaciones}
+\section*{7. Plan B y limitaciones}
 \begin{itemize}
-  \item Si unas gafas fallan, ese subgrupo usa la misma aplicación en un ordenador o un móvil (vista 3D, girando con el ratón o el dedo) y se une a otro subgrupo para la parte con gafas.
-  \item Sin wifi: la aplicación se puede servir desde un portátil (véase el \texttt{README} del repositorio), aunque WebXR exige HTTPS o \texttt{localhost}.
-  \item La sombra y el ajuste a la mesa dependen de que el navegador ofrezca la detección espacial. Si no está disponible, la figura flota delante del usuario y todo lo demás funciona igual.
-  \item Las derivadas ($\alpha'$, $\alpha''$, gradientes, $\varphi_u$, $\varphi_v$) se calculan de forma simbólica: la aplicación muestra primero la expresión general y después su valor en el punto. Cuando un resultado es una fracción, una raíz sencilla o un múltiplo de $\pi$, lo indica (por ejemplo, $\kappa=8/17$).
+  \item Si unas gafas fallan, el equipo trabaja con móviles (\menu{AR móvil}) y ordenadores.
+  \item En iPhone, \menu{AR móvil} muestra la figura fija con las herramientas que estuvieran activadas; en Android funciona igual que en las gafas.
+  \item Sin wifi, la aplicación se puede servir desde un portátil (véase el \texttt{README} del repositorio), aunque la realidad mixta exige HTTPS.
+  \item Las derivadas se calculan de forma simbólica; algunas expresiones largas (por ejemplo, segundas derivadas con cocientes) pueden aparecer sin simplificar del todo.
 \end{itemize}
+
 \licencia
 \end{document}
