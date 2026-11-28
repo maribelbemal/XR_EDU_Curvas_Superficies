@@ -448,3 +448,4 @@ body.sec-surfaces .surface-tabs,body.sec-surfaces #psub-tabs{display:none!import
 
 .home-license{font-size:11px;line-height:1.5;color:var(--muted);text-align:center;margin:10px auto 0;max-width:620px}
 .home-license a{color:inherit;text-decoration:underline}
+.fr-extra-sub{font-size:10.5px;color:var(--muted);margin-top:2px}

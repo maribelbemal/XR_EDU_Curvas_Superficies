@@ -284,7 +284,7 @@ export class XRPanel {
         this.button('preset:'+i,p.name,39+col*233,380+row*52,220,46);
       });
       if(mode==='curve'){this.button('page:frenet',s.planar?'★ Rectas tangente y normal':'★ Triedro de Frenet, κ y τ',39,544,452,58,true);this.button('page:arc','Longitud de arco',505,544,223,58);}
-      else if(mode==='parametric'&&psub!=='general'){this.button('page:tangent','★ Plano tangente',39,544,333,58,true);this.button('page:gen','▶ Construcción',391,544,337,58,true);}
+      else if(mode==='parametric'&&psub!=='general'){this.button('page:tangent','★ Plano tangente',39,544,333,58,true);this.button('page:gen','★ Construcción',391,544,337,58,true);}
       else if(mode==='parametric')this.button('page:tangent','★ Plano tangente, φ_u, φ_v y normal',39,544,689,58,true);
       else if(mode==='icurve')this.button('page:tangent','★ Rectas tangente y normal',39,544,689,58,true);
       else if(mode==='scurve'){this.button('page:tangent','★ Vector tangente y plano normal',39,544,452,58,true);this.button('surfaces','Superficies: '+(s.showSurfaces?'SÍ':'NO'),505,544,223,58);}

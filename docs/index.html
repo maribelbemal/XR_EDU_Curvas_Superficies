@@ -193,11 +193,12 @@
           <button id="fr-play" type="button" class="secondary">▶ Recorrer la curva</button>
           <input id="fr-osc" type="checkbox" hidden />
           <div class="fr-extra" id="fr-extra">
-            <div class="fr-extra-head">Rectas por α(t₀)</div>
+            <div class="fr-extra-head">Rectas y planos del triedro</div>
+            <div class="fr-extra-sub">Rectas por α(t₀)</div>
             <label class="toggle"><input type="checkbox" data-frel="lT" /> <span class="sw" style="background:#e0782a"></span>Recta tangente</label>
             <label class="toggle"><input type="checkbox" data-frel="lN" /> <span class="sw" style="background:#d6458f"></span>Recta normal principal</label>
             <label class="toggle"><input type="checkbox" data-frel="lB" /> <span class="sw" style="background:#d9a800"></span>Recta binormal</label>
-            <div class="fr-extra-head">Planos por α(t₀)</div>
+            <div class="fr-extra-sub">Planos por α(t₀)</div>
             <label class="toggle"><input type="checkbox" data-frel="pO" /> <span class="sw" style="background:#338ce6"></span>Plano osculador (T, N)</label>
             <label class="toggle"><input type="checkbox" data-frel="pN" /> <span class="sw" style="background:#8c5cd9"></span>Plano normal (N, B)</label>
             <label class="toggle"><input type="checkbox" data-frel="pR" /> <span class="sw" style="background:#40b86b"></span>Plano rectificante (T, B)</label>
@@ -214,7 +215,7 @@
           <p class="mini">Puedes escribir expresiones como <code>pi/2</code>. El tramo entre t₁ y t₂ se resalta en amarillo.</p>
         </div>
         <div id="tool-gen" class="tool hidden">
-          <div class="tool-title">Construcción de la superficie</div>
+          <div class="tool-title">Construcción</div>
           <div class="field-head"><label for="gen-s">Parte generada</label><output id="gen-s-label">100 %</output></div>
           <input id="gen-s" type="range" min="0" max="1000" step="1" value="1000" />
           <button id="gen-play" type="button" class="secondary">▶ Generar la superficie</button>

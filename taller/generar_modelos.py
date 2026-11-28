@@ -367,7 +367,7 @@ Sean las curvas ${c['a']}$ y ${c['b']}$.
 \respuesta[2.6cm]
 \papel\ \textbf{{(b)}} Calcula $\varphi_u\times\varphi_v$ y el plano tangente en $(u,v)={c['uv']}$.
 \respuesta[2cm]
-""" + gafas(c['link'], codigo=letra+'9', texto=rf"\menu{{Superficies}} $\to$ \menu{{Parametrizadas}} $\to$ \menu{{Traslación}}. Escribe $\alpha$ y $\beta$ y pulsa \menu{{▶ Construcción}}: verás cómo se desplaza una curva a lo largo de la otra, y la aplicación muestra $P_0$ y $\varphi(u,v)$. Abre \menu{{Plano tangente}} para comprobar (b).") + r"""
+""" + gafas(c['link'], codigo=letra+'9', texto=rf"\menu{{Superficies}} $\to$ \menu{{Parametrizadas}} $\to$ \menu{{Traslación}}. Escribe $\alpha$ y $\beta$. Abre \menu{{Construcción}} y pulsa \menu{{▶ Generar la superficie}}: verás cómo se desplaza una curva a lo largo de la otra, y la aplicación muestra $P_0$ y $\varphi(u,v)$. Abre \menu{{Plano tangente}} para comprobar (b).") + r"""
 \textbf{(c)} ¿Por qué se llama superficie \emph{de traslación}? Explícalo con lo que has visto en la construcción.
 \respuesta[1.2cm]"""))
 
@@ -380,7 +380,7 @@ Al girar alrededor del eje $z$ la curva ${c['alpha']}$, ${c['dom']}$, que es {c[
 \respuesta[2cm]
 \papel\ \textbf{{(b)}} Calcula $\varphi_u\times\varphi_v$ y el plano tangente en $(u,v)={c['uv']}$.
 \respuesta[2.2cm]
-""" + gafas(c['link'], codigo=letra+'10', texto=rf"\menu{{Superficies}} $\to$ \menu{{Parametrizadas}} $\to$ \menu{{Revolución}}. Escribe $x(u)$ y $z(u)$ de la generatriz y pulsa \menu{{▶ Construcción}} para verla girar. Abre \menu{{Plano tangente}} para comprobar (b).") + rf"""
+""" + gafas(c['link'], codigo=letra+'10', texto=rf"\menu{{Superficies}} $\to$ \menu{{Parametrizadas}} $\to$ \menu{{Revolución}}. Escribe $x(u)$ y $z(u)$ de la generatriz. Abre \menu{{Construcción}} y pulsa \menu{{▶ Generar la superficie}} para verla girar. Abre \menu{{Plano tangente}} para comprobar (b).") + rf"""
 \textbf{{(c)}} {c['pregunta']}
 \respuesta[1.4cm]"""))
 
@@ -393,7 +393,7 @@ Sea la superficie reglada $\varphi(u,v)=\alpha(u)+v\,g(u)$ con ${c['alpha']}$ y 
 \respuesta[2.2cm]
 \papel\ \textbf{{(b)}} ¿Qué recta de la superficie (generatriz) pasa por ${c['punto']}$? Calcula $\varphi_u\times\varphi_v$ en ese punto. ¿Está la generatriz contenida en el plano tangente?
 \respuesta[2.2cm]
-""" + gafas(c['link'], codigo=letra+'11', texto=rf"\menu{{Superficies}} $\to$ \menu{{Parametrizadas}} $\to$ \menu{{Regladas}}. Escribe $\alpha$ y $g$ y pulsa \menu{{▶ Construcción}}: verás la superficie formada por rectas. Con \menu{{Plano tangente}} y \menu{{Curvas coordenadas}} comprueba (b): la generatriz es la curva $u=u_0$.") + rf"""
+""" + gafas(c['link'], codigo=letra+'11', texto=rf"\menu{{Superficies}} $\to$ \menu{{Parametrizadas}} $\to$ \menu{{Regladas}}. Escribe $\alpha$ y $g$. Abre \menu{{Construcción}} y pulsa \menu{{▶ Generar la superficie}}: verás la superficie formada por rectas. Con \menu{{Plano tangente}} y \menu{{Curvas coordenadas}} comprueba (b): la generatriz es la curva $u=u_0$.") + rf"""
 \textbf{{(c)}} {c['extra']}
 \respuesta[1.2cm]"""))
 

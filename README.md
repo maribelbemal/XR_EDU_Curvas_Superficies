@@ -27,28 +27,28 @@ Cuatro tipos de objeto, que se eligen con las pestañas:
 | **Curvas** | En el plano, `f(x, y) = 0`: cónicas, lemniscata, folium, cardioide… En el espacio, como intersección `F = 0`, `G = 0`: Viviani, bóveda de arista, secciones… | `r(t)`: hélice, elipse, cicloide, Viviani, cúbica alabeada, nudo de trébol… |
 | **Superficies** | `F(x, y, z) = 0`: todas las cuádricas y el toro | `φ(u, v)` general (esfera, toro, helicoide, Möbius…) y tres generadores con la notación de clase: **de revolución** φ(u,v) = (x(u)·cos v, x(u)·sen v, z(u)), **de traslación** φ(u,v) = α(u) + β(v) − P₀ (P₀ se calcula solo) y **regladas** φ(u,v) = α(u) + v·g(u). Se ven las curvas generadoras y la superficie se puede construir paso a paso. |
 
-Se admiten `sen`, `tg`, `senh`, `arcsen`, `arctg` además de `sin`, `tan`… El caso explícito se escribe como implícito: `y = sin(2*x)` (curva) o `z = x^2 - y^2` (superficie). Se admite «izquierda = derecha».
+Las fórmulas se escriben como en cualquier programa: `x^2`, `2*x`, `sin(t)`, `cos(t)`, `tan(t)`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `exp(x)`, `log(x)` (logaritmo neperiano), `sqrt(x)`, `pi`. El caso explícito se escribe como implícito: `y = sin(2*x)` (curva) o `z = x^2 - y^2` (superficie). Se admite «izquierda = derecha».
 
-Y tres herramientas, más la recta tangente con ∇f (curvas implícitas planas) y con ∇F × ∇G (curvas intersección de dos superficies):
+Cada objeto tiene sus herramientas:
 
-- **Plano de corte** (superficies explícitas e implícitas): planos `z = k`, `x = k`, `y = k`, `z = m·x + k` y `z = m·y + k`. Dibuja la sección en blanco. En las gafas el plano se puede mover con el mando.
-- **Plano tangente y vector normal** en un punto elegido por coordenadas o señalado con el mando o con doble clic. En las parametrizadas dibuja también `φ_u` y `φ_v`.
-- **Triedro de Frenet** (T naranja, N rosa, B amarillo), con curvatura, torsión y circunferencia osculatriz. Recorrido animado de la curva.
+- **Curvas implícitas en el plano:** rectas tangente y normal (con ∇f) y puntos singulares.
+- **Curvas en el espacio como intersección de dos superficies:** vector tangente ∇F × ∇G y plano normal.
+- **Curvas parametrizadas en el plano:** rectas tangente y normal, y longitud de arco.
+- **Curvas parametrizadas en el espacio:** triedro de Frenet (T naranja, N rosa, B amarillo) con curvatura, torsión, radio y circunferencia osculatriz; rectas tangente, normal principal y binormal; planos osculador, normal y rectificante; recorrido animado y longitud de arco.
+- **Superficies implícitas:** plano de corte (`z = k`, `x = k`, `y = k` o el plano inclinado `z = m·x + k`), familia de secciones, plano tangente y recta normal.
+- **Superficies parametrizadas:** plano tangente con `φ_u` y `φ_v`, recta normal, curvas coordenadas por P, elemento de área y construcción paso a paso (revolución, traslación y regladas).
 
-Los cálculos (derivadas en general y su valor en el punto: gradiente, plano tangente, T, N, B, κ, τ…) **solo se muestran si se marca «Comprobar mis cálculos»**, para que el alumnado prediga primero y compruebe después.
+Los cálculos (derivadas en general y su valor en el punto) **solo se muestran si se marca «Comprobar mis cálculos»**, para que el alumnado calcule primero y compruebe después.
 
-Se mantiene todo lo que hacía **Surface Lab** (repositorio [Lab_Math_XR_Parametric](https://github.com/maribelbemal/Lab_Math_XR_Parametric)): menú 3D en las gafas, teclado matemático, rotación, desplazamiento y escala con los mandos, detección de mesa o suelo, sombra virtual, ajuste automático del tamaño a la mesa, webcam en el ordenador y capturas PNG. En el ordenador el fondo es blanco por defecto; con el selector «Fondo» se puede cambiar a gris claro u oscuro.
+En la barra vertical de la derecha del dibujo están las vistas **3D**, **Gafas** (realidad mixta en las Meta Quest 3), **AR móvil** y **Webcam**, y los botones para recentrar, copiar el **Enlace** a la vista actual y guardar una imagen.
+
+Se mantiene todo lo que hacía la versión anterior (**Surface Lab**): menú 3D en las gafas, teclado matemático, rotación, desplazamiento y escala con los mandos, detección de mesa o suelo, sombra virtual, ajuste automático del tamaño a la mesa, webcam en el ordenador y capturas PNG. En el ordenador el fondo es blanco por defecto; con el selector «Fondo» se puede cambiar a gris claro u oscuro.
 
 Los ejes siguen el convenio de clase: sistema **dextrógiro** con *z* hacia arriba, *x* rojo, *y* verde y *z* azul, con marcas en cada unidad.
 
-### Enlaces directos a un ejemplo
+### Enlaces directos
 
-Se añaden a la dirección de la aplicación. Por ejemplo, `?modo=implicit&ejemplo=4&corte=1` abre el cono con el plano de corte activo.
-
-- `modo`: `icurve` (curvas implícitas planas), `scurve` (curvas implícitas en R³), `curve` (curvas parametrizadas), `implicit` (superficies implícitas) o `parametric` (superficies parametrizadas).
-- `ejemplo`: número del ejemplo, empezando por 0.
-- `tipo` (solo con `modo=parametric`): `general`, `revolution`, `translation` o `ruled`.
-- `corte=1` o `tangente=1`: activa la herramienta correspondiente.
+El botón **Enlace** copia la dirección de la vista actual, con el objeto, el punto y las herramientas activadas. Los códigos QR de los cuadernos usan enlaces cortos: `?act=A7` abre la actividad 7 del modelo A (la tabla está en `docs/actividades.mjs`).
 
 ## Uso en las Meta Quest 3
 
@@ -63,6 +63,11 @@ Se añaden a la dirección de la aplicación. Por ejemplo, `?modo=implicit&ejemp
    - **A o X**: recentrar el menú.
 
 > ⚠️ La aplicación se ha probado en el ordenador (Chrome) y con pruebas automáticas, pero **todavía no en unas Quest 3 reales**. Antes del taller, haz una prueba completa en unas gafas.
+
+## AR en el móvil
+
+- **Android (Chrome):** pulsa **AR móvil**, mueve el móvil hacia la mesa y tócala cuando aparezca el círculo. Un dedo gira la figura y dos dedos cambian su tamaño. **☰ Menú y herramientas** abre el menú sin salir de la cámara.
+- **iPhone (Safari):** pulsa **AR móvil** y se abre la vista de realidad aumentada de Apple con la figura fija y las herramientas que estuvieran activadas.
 
 ## Publicar los cambios (GitHub Pages)
 

@@ -984,10 +984,10 @@ function updateVisibility(){
   $('fr-extra').classList.toggle('hidden',state.csub==='plane');
   $('tan-nline-wrap').classList.toggle('hidden',!(t==='implicit'||t==='explicit'||t==='parametric'));
   $('tan-coord-wrap').classList.toggle('hidden',t!=='parametric');$('tan-coord-note').classList.toggle('hidden',t!=='parametric'||!state.tools.tan.coord);
-  $('fr-title').textContent=state.csub==='plane'?'Recta tangente y recta normal':'Triedro de Frenet (T, N, B), κ y τ';
+  $('fr-title').textContent=state.csub==='plane'?'Rectas tangente y normal':'Triedro de Frenet, κ y τ';
   const isCurves=SECTION_OF[t]==='curves';
   $('surf-vis').classList.toggle('hidden',isCurves);$('curve-vis').classList.toggle('hidden',!isCurves);
-  $('tan-title').textContent=t==='icurve'?'Recta tangente y recta normal':t==='scurve'?'Vector tangente ∇F × ∇G y plano normal':'Plano tangente y vector normal';
+  $('tan-title').textContent=t==='icurve'?'Rectas tangente y normal':t==='scurve'?'Vector tangente y plano normal (∇F × ∇G)':'Plano tangente y vector normal';
   $('surf-toggle').classList.toggle('hidden',t!=='scurve');
   $('domain-wrap').classList.toggle('hidden',!(t==='explicit'||t==='implicit'||t==='icurve'||t==='scurve'));
   $('height-wrap').classList.toggle('hidden',t!=='explicit');
