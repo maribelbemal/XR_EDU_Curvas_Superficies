@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage{xredu}
-\usepackage{needspace}
+\usepackage{longtable}
+\raggedbottom
 \fancyhead[L]{\small\color{xgrey}Curvas y superficies en realidad mixta · Guía docente}
 \newcommand{\sol}[2]{\begin{solucion}[title={#1}]#2\end{solucion}}
 
@@ -24,10 +25,9 @@ Aplicación & \url{\appurlraw}\\
 \bottomrule
 \end{tabularx}
 
-\needspace{12\baselineskip}
 \subsection*{Qué trabaja cada actividad}
-\begin{center}\small
-\begin{tabular}{@{}cll@{}}
+{\small\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
+\begin{longtable}{@{}cll@{}}
 \toprule
 \textbf{Act.} & \textbf{Objeto} & \textbf{Herramientas de la aplicación}\\\midrule
 1 & Cono cortado por planos & Plano de corte inclinado\\
@@ -42,8 +42,7 @@ Aplicación & \url{\appurlraw}\\
 10 & Superficie de revolución & Construcción, plano tangente\\
 11 & Superficie reglada & Construcción, generatrices, curvas coordenadas\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}}
 
 \begin{nota}
 \textbf{Códigos QR.} Cada actividad del cuaderno lleva un QR con un enlace corto (\texttt{?act=A7}, \texttt{?act=B3}\dots) que abre el objeto con la herramienta preparada, sin «Comprobar mis cálculos» marcado. Para crear otros enlaces: prepara la aplicación y pulsa \menu{Enlace} en la barra de la derecha.
@@ -59,7 +58,6 @@ Aplicación & \url{\appurlraw}\\
 \bottomrule
 \end{tabularx}
 
-\newpage
 \section*{3. Soluciones}
 
 \subsection*{Actividad 1 (igual en los tres modelos): cónicas en el cono $x^2+y^2=z^2$}
@@ -81,7 +79,6 @@ $2$ & $0$ & $y=\pm\sqrt3\,x$ & dos rectas secantes (hipérbola degenerada)\\
 (c) Las generatrices tienen pendiente $\pm1$. Si $|m|<1$ el plano corta a todas las generatrices (elipse; circunferencia si $m=0$); si $|m|=1$ es paralelo a una generatriz (parábola); si $|m|>1$ corta a las dos hojas (hipérbola). Si el plano pasa por el vértice ($k=0$) salen las cónicas degeneradas (con $m=1$, $k=0$, una recta doble). Las ecuaciones son la proyección sobre el plano $XY$, que conserva el tipo de cónica.}
 
 % ====================================================================== MODELO A
-\newpage
 \subsection*{Modelo A}
 \sol{A2. Folium de Descartes $x^3+y^3=3xy$, \ $P=\left(\tfrac32,\tfrac32\right)$}{
 $\tfrac{27}8+\tfrac{27}8=\tfrac{27}4=3\cdot\tfrac32\cdot\tfrac32$. \ $\nabla f=(3x^2-3y,\ 3y^2-3x)$, \ $\nabla f(P)=\left(\tfrac94,\tfrac94\right)$, \ $\|\nabla f(P)\|=\tfrac{9\sqrt2}4$.
@@ -143,7 +140,6 @@ $\varphi(u,v)=(\cos u-v\sin u,\ \sin u+v\cos u,\ v)$; \ $x^2+y^2=1+v^2=1+z^2$.
 (c) La otra es $(1,\ v,\ -v)$, de la familia $g(u)=(\sin u,-\cos u,1)$: el hiperboloide es doblemente reglado.}
 
 % ====================================================================== MODELO B
-\newpage
 \subsection*{Modelo B}
 \sol{B2. Cardioide $(x^2+y^2-x)^2=x^2+y^2$, \ $P=(0,1)$}{
 $(0+1-0)^2=1$. \ $\nabla f=\bigl(2(x^2+y^2-x)(2x-1)-2x,\ \ 4y(x^2+y^2-x)-2y\bigr)$, \ $\nabla f(P)=(-2,2)$, \ $\|\nabla f(P)\|=2\sqrt2$.
@@ -205,7 +201,6 @@ $\varphi(u,v)=(v\cos u,\ v\sin u,\ u)$: con $z=u$, \ $x\sin z-y\cos z=0$.
 (c) Escaleras de caracol, rampas helicoidales y algunas cubiertas.}
 
 % ====================================================================== MODELO C
-\newpage
 \subsection*{Modelo C}
 \sol{C2. Cúbica $y^2=x^3+x^2$, \ $P=(3,6)$}{
 $36=27+9$. Con $f=y^2-x^3-x^2$: \ $\nabla f=(-3x^2-2x,\ 2y)$, \ $\nabla f(P)=(-33,12)$, \ $\|\nabla f(P)\|=3\sqrt{137}$.
