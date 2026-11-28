@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage{xredu}
+\usepackage{needspace}
 \fancyhead[L]{\small\color{xgrey}Curvas y superficies en realidad mixta · Guía docente}
 \newcommand{\sol}[2]{\begin{solucion}[title={#1}]#2\end{solucion}}
 
@@ -7,7 +8,7 @@
 \portadabase{\textbf{Guía docente y soluciones}\quad{\color{xgrey}·}\quad Modelos A, B y C}
 
 \begin{nota}
-Documento para el profesorado: organización de la sesión, preparación de las gafas y \textbf{soluciones de las 11 actividades de los modelos A, B y C}. \textbf{No se reparte al alumnado.} Los valores numéricos coinciden con los que muestra la aplicación con «Comprobar mis cálculos»; entre paréntesis, la forma exacta que también indica.
+Documento para el profesorado: organización de la sesión y \textbf{soluciones de las 11 actividades de los modelos A, B y C}. \textbf{No se reparte al alumnado.} Los valores numéricos coinciden con los que muestra la aplicación con «Comprobar mis cálculos»; entre paréntesis, la forma exacta que también indica.
 \end{nota}
 
 \section*{1. La actividad}
@@ -23,6 +24,7 @@ Aplicación & \url{\appurlraw}\\
 \bottomrule
 \end{tabularx}
 
+\needspace{12\baselineskip}
 \subsection*{Qué trabaja cada actividad}
 \begin{center}\small
 \begin{tabular}{@{}cll@{}}
@@ -43,34 +45,22 @@ Aplicación & \url{\appurlraw}\\
 \end{tabular}
 \end{center}
 
-\section*{2. Preparación (el día anterior)}
-\begin{enumerate}[leftmargin=1.5em]
-  \item \textbf{Carga} las gafas y sus mandos; lleva pilas AA de repuesto. \textbf{Actualiza} el sistema y Meta Quest Browser.
-  \item En cada gafa, abre la aplicación, añádela a marcadores y pulsa \menu{Gafas} una vez para aceptar los permisos de realidad mixta y de datos espaciales.
-  \item Configura un \textbf{límite estacionario} (trabajo sentado o de pie sin desplazarse).
-  \item Prueba en un \textbf{móvil Android} y en un \textbf{iPhone} el botón \menu{AR móvil}, y escanea dos o tres códigos QR del cuaderno.
-  \item Comprueba que la wifi del aula deja acceder a \texttt{github.io}.
-  \item Imprime los cuadernos: un modelo por equipo (y una copia por estudiante si es posible). Prepara toallitas y el proyector con la aplicación.
-\end{enumerate}
-
 \begin{nota}
 \textbf{Códigos QR.} Cada actividad del cuaderno lleva un QR con un enlace corto (\texttt{?act=A7}, \texttt{?act=B3}\dots) que abre el objeto con la herramienta preparada, sin «Comprobar mis cálculos» marcado. Para crear otros enlaces: prepara la aplicación y pulsa \menu{Enlace} en la barra de la derecha.
 \end{nota}
 
-\section*{3. Desarrollo de la sesión}
+\section*{2. Desarrollo de la sesión}
 \begin{tabularx}{\linewidth}{@{}l X@{}}
 \toprule
 \textbf{Minuto} & \textbf{Qué hace el profesorado}\\\midrule
 0--10 & Presentación con el proyector: portada, ejes y colores, cómo se elige el objeto, herramientas, \menu{AR móvil}. Normas de seguridad. Cada equipo prueba los mandos.\\
 10--110 & Los equipos trabajan su cuaderno a su ritmo. Circula por las mesas y comprueba que el cálculo está hecho \emph{antes} de marcar \menu{Comprobar mis cálculos}. Recuerda turnar las gafas (10--15 minutos por persona).\\
-110--120 & Puesta en común: las cónicas del cono (act.~1), un punto singular (act.~2), un plano tangente que atraviesa la superficie (act.~4 del modelo C o act.~3 del A), el triedro que gira (act.~7) y una superficie reglada (act.~11).\\
+110--120 & Puesta en común.\\
 \bottomrule
 \end{tabularx}
 
-Si un equipo va lento, puede dejar para casa los apartados (c) y (d). Si va rápido, que compare sus resultados con los de un equipo con otro modelo.
-
 \newpage
-\section*{4. Soluciones}
+\section*{3. Soluciones}
 
 \subsection*{Actividad 1 (igual en los tres modelos): cónicas en el cono $x^2+y^2=z^2$}
 \sol{(a), (b) y (c)}{
@@ -276,7 +266,7 @@ $\varphi(u,v)=(u+v,\ u-v,\ 4uv)$; \ $x^2-y^2=4uv=z$.
 (b) Por el origen ($u=0$) pasa la generatriz $(v,-v,0)$: la recta $y=-x$, $z=0$. Allí $\varphi_u\times\varphi_v=(0,0,-2)$ y el plano tangente es $z=0$, que la contiene.
 (c) La otra es $y=x$, $z=0$: en el plano tangente $z=0$, \ $x^2-y^2=(x-y)(x+y)=0$ da las dos rectas.}
 
-\section*{5. Errores frecuentes}
+\section*{4. Errores frecuentes}
 \begin{itemize}
   \item \textbf{Confundir los ejes.} \textcolor{xaxisx}{$x$ rojo}, \textcolor{xaxisy}{$y$ verde}, \textcolor{xaxisz}{$z$ azul}; el sistema es dextrógiro.
   \item \textbf{Mirar antes de calcular.} Pide que el cálculo esté escrito antes de marcar \menu{Comprobar mis cálculos}.
@@ -284,26 +274,6 @@ $\varphi(u,v)=(u+v,\ u-v,\ 4uv)$; \ $x^2-y^2=4uv=z$.
   \item \textbf{Planos con otros coeficientes.} La aplicación escribe los planos con los vectores sin normalizar ni simplificar; son equivalentes a los de esta guía.
   \item \textbf{El punto sale en la otra mitad} de una superficie implícita: pulsa $+$ o $-$ en $z_0$.
   \item \textbf{Mareo o fatiga visual.} Turnos cortos con las gafas.
-\end{itemize}
-
-\section*{6. Cuestionario previo y posterior}
-Mismas preguntas antes de la sesión y una semana después. Las respuestas correctas van en \textbf{negrita}.
-\begin{enumerate}[leftmargin=1.5em]
-  \item La sección del cono $x^2+y^2=z^2$ con el plano $z=x+1$ es: \ (a) una elipse \ \textbf{(b) una parábola} \ (c) una hipérbola \ (d) dos rectas.
-  \item El plano tangente a $F(x,y,z)=0$ en un punto regular $P$ es: \ \textbf{(a) perpendicular a $\nabla F(P)$} \ (b) paralelo a $\nabla F(P)$ \ (c) el plano $z=F(P)$ \ (d) siempre horizontal.
-  \item El vector tangente a la curva $F=0,\ G=0$ es paralelo a: \ (a) $\nabla F+\nabla G$ \ \textbf{(b) $\nabla F\times\nabla G$} \ (c) $\nabla F$ \ (d) $\nabla G$.
-  \item En la esfera parametrizada, en el polo $\varphi_u\times\varphi_v=\mathbf 0$ porque: \ (a) la esfera no tiene plano tangente \ \textbf{(b) la parametrización es singular} \ (c) $\varphi_u=\mathbf 0$ \ (d) el polo no está en la esfera.
-  \item Si la torsión de una curva es nula en todos sus puntos, la curva: \ (a) es una recta \ \textbf{(b) está contenida en un plano} \ (c) es una hélice \ (d) tiene curvatura nula.
-  \item Una superficie reglada es: \ (a) una superficie de revolución \ \textbf{(b) una unión de rectas} \ (c) una superficie plana \ (d) un cilindro.
-\end{enumerate}
-\textbf{Solo en el cuestionario posterior} (de 1 a 5): «Ver la figura en el espacio me ayudó a entender el cálculo», «Recomendaría repetir la actividad». Y una pregunta abierta: «¿Qué mejorarías?».
-
-\section*{7. Plan B y limitaciones}
-\begin{itemize}
-  \item Si unas gafas fallan, el equipo trabaja con móviles (\menu{AR móvil}) y ordenadores.
-  \item En iPhone, \menu{AR móvil} muestra la figura fija con las herramientas que estuvieran activadas; en Android funciona igual que en las gafas.
-  \item Sin wifi, la aplicación se puede servir desde un portátil (véase el \texttt{README} del repositorio), aunque la realidad mixta exige HTTPS.
-  \item Las derivadas se calculan de forma simbólica; algunas expresiones largas (por ejemplo, segundas derivadas con cocientes) pueden aparecer sin simplificar del todo.
 \end{itemize}
 
 \licencia
