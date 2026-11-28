@@ -1,0 +1,192 @@
+% Estilo común de los documentos del taller XR-EDU · Curvas y superficies
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{xredu}[2026/11/27 Taller XR-EDU]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+% Símbolos que aparecen en los menús de la aplicación
+\DeclareUnicodeCharacter{2605}{\ensuremath{\star}}
+\DeclareUnicodeCharacter{25CE}{\ensuremath{\circledcirc}}
+\DeclareUnicodeCharacter{25B6}{\ensuremath{\blacktriangleright}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2630}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{203A}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\|}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_2}}
+% Español si está instalado (Overleaf, MiKTeX y TeX Live completos lo tienen).
+\IfFileExists{spanish.ldf}{%
+  \RequirePackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot]{babel}%
+}{%
+  \RequirePackage[english]{babel}%
+  \addto\captionsenglish{\renewcommand{\contentsname}{Índice}\renewcommand{\tablename}{Tabla}\renewcommand{\figurename}{Figura}}%
+  \hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em
+}
+\RequirePackage[a4paper,margin=2cm,top=2.2cm,bottom=2.2cm,headheight=14pt]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage[table]{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{tabularx,booktabs,array}
+\RequirePackage{fancyhdr}
+\RequirePackage{qrcode}
+\RequirePackage{multicol}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+
+% Colores (los mismos que usa la aplicación)
+\definecolor{xteal}{HTML}{9E1F24}      % rojo UGR oscuro (como la aplicación)
+\definecolor{xtealsoft}{HTML}{FBEDED}
+\definecolor{xink}{HTML}{14232E}
+\definecolor{xgrey}{HTML}{5B6B75}
+\definecolor{xT}{HTML}{E07B12}     % T y r_u: naranja
+\definecolor{xN}{HTML}{D63CA8}     % N y r_v: rosa
+\definecolor{xB}{HTML}{B8930A}     % B y normal: amarillo (oscurecido para papel)
+\definecolor{xaxisx}{HTML}{D9534F}
+\definecolor{xaxisy}{HTML}{3FA66B}
+\definecolor{xaxisz}{HTML}{3F7FD9}
+\definecolor{xpaper}{HTML}{FFF7E6}
+\definecolor{xgoggles}{HTML}{E8F1FB}
+\definecolor{xcheck}{HTML}{EAF6EC}
+
+\newcommand{\appurl}{https://maribelbemal.github.io/XR\_EDU\_Curvas\_Superficies/}
+\newcommand{\appurlraw}{https://maribelbemal.github.io/XR_EDU_Curvas_Superficies/}
+\newcommand{\curso}{Curso 2026/2027}
+\newcommand{\asignatura}{Fundamentos Matemáticos en la Arquitectura II}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\color{xgrey}Taller XR-EDU · Curvas y superficies}
+\fancyhead[R]{\small\color{xgrey}\asignatura}
+\fancyfoot[C]{\small\color{xgrey}\thepage}
+
+% Etiquetas: dónde se hace cada paso
+\newcommand{\etiqueta}[2]{\tcbox[on line,colback=#1,colframe=#1!60!black,boxrule=0.4pt,arc=2pt,left=3pt,right=3pt,top=0pt,bottom=0pt]{\footnotesize\bfseries\strut #2}}
+% Iconos: a mano en papel (mano con lápiz) y con la aplicación (gafas, ordenador, móvil)
+\definecolor{skin}{HTML}{F4D3B5}\definecolor{pen}{HTML}{E8A317}
+\newcommand{\iconpapel}{\begin{tikzpicture}[x=1em,y=1em,line join=round,line cap=round]
+ \begin{scope}[rotate=45]
+  \fill[xteal,rounded corners=.06em] (-.17,0)--(.17,0)--(.17,1.05)--(-.17,1.05)--cycle;
+  \fill[xteal,rounded corners=.06em] (-.17,1.12)--(.17,1.12)--(.17,1.38)--(-.17,1.38)--cycle;
+  \fill[xteal] (-.17,-.06)--(.17,-.06)--(0,-.46)--cycle;
+  \fill[white] (-.07,-.16)--(.07,-.16)--(0,-.33)--cycle;
+ \end{scope}
+ \draw[xteal,line width=.07em] (-.55,-.43)--(.15,-.43);
+\end{tikzpicture}}
+\newcommand{\iconprofe}{\begin{tikzpicture}[x=1em,y=1em,line join=round,line cap=round]
+ \draw[xteal,line width=.08em,rounded corners=.08em] (.55,.35) rectangle (1.75,1.25);
+ \fill[xteal] (.35,1.0) circle (.2);
+ \fill[xteal,rounded corners=.1em] (.08,0)--(.08,.62) arc (180:90:.12) -- (.55,.74)--(1.05,.98)--(1.12,.86)--(.62,.56)--(.62,0)--cycle;
+\end{tikzpicture}}
+\newcommand{\icongafas}{\begin{tikzpicture}[x=1em,y=1em,line join=round]
+ \draw[xteal,line width=.06em,fill=xteal!12,rounded corners=.25em] (0,0) rectangle (1.6,.85);
+ \fill[white] (.42,.42) ellipse (.24 and .2);\fill[white] (1.18,.42) ellipse (.24 and .2);
+ \draw[xteal,line width=.05em] (.42,.42) ellipse (.24 and .2) (1.18,.42) ellipse (.24 and .2);
+ \fill[xteal!12] (.68,0)--(.8,.18)--(.92,0)--cycle;\draw[xteal,line width=.05em](.66,0)--(.8,.2)--(.94,0);
+ \draw[xteal,line width=.09em] (0,.55)--(-.15,.6) (1.6,.55)--(1.75,.6);
+\end{tikzpicture}}
+\newcommand{\iconordenador}{\begin{tikzpicture}[x=1em,y=1em,line join=round]
+ \draw[xteal,line width=.06em,fill=xteal!12,rounded corners=.08em] (.15,.25) rectangle (1.45,1.1);
+ \fill[white] (.27,.36) rectangle (1.33,.98);
+ \draw[xteal,line width=.06em,fill=xteal!25,rounded corners=.05em] (0,.12)--(1.6,.12)--(1.5,0)--(.1,0)--cycle;
+\end{tikzpicture}}
+\newcommand{\iconmovil}{\begin{tikzpicture}[x=1em,y=1em,line join=round]
+ \draw[xteal,line width=.06em,fill=xteal!12,rounded corners=.15em] (0,0) rectangle (.7,1.2);
+ \fill[white] (.08,.18) rectangle (.62,1.04);\fill[xteal] (.35,.09) circle (.04);
+\end{tikzpicture}}
+\newcommand{\papel}{\raisebox{-0.15em}{\scalebox{1.2}{\iconpapel}}\hspace{0.45em}}
+\newcommand{\gafas}{\raisebox{-0.28em}{\scalebox{1.05}{\icongafas\,\iconordenador\,\iconmovil}}\hspace{0.35em}}
+\newcommand{\grupo}{\etiqueta{xcheck}{EN GRUPO}}
+\newcommand{\tiempo}[1]{\etiqueta{white}{#1 min}}
+
+% Bloques
+\newtcolorbox{tarea}[2][]{enhanced,breakable,colback=white,colframe=xteal,boxrule=0.8pt,arc=3pt,
+  fonttitle=\bfseries,coltitle=white,colbacktitle=xteal,title={#2},left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{nota}[1][]{enhanced,breakable,colback=xtealsoft,colframe=xtealsoft,arc=3pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{aviso}[1][]{enhanced,breakable,colback=xpaper,colframe=xT!70!black,boxrule=0.5pt,arc=3pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{solucion}[1][]{enhanced,breakable,colback=xcheck,colframe=xaxisy!70!black,boxrule=0.5pt,arc=3pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\small,coltitle=xaxisy!40!black,colbacktitle=xcheck,title={Solución},#1}
+
+% Enlace a la aplicación con el ejemplo y las herramientas preparadas (escribe & como \&)
+\newcommand{\enlaceqr}[1]{\href{\appurlraw ?#1}{\qrcode[height=1.55cm]{\appurlraw ?#1}}}
+% Línea «GAFAS» con su código QR a la derecha
+\newcommand{\gafasqr}[2]{\par\noindent\begin{minipage}[t]{\dimexpr\linewidth-2.0cm\relax}\vspace{0pt}\gafas\ #2\end{minipage}\hfill\begin{minipage}[t]{1.6cm}\vspace{0pt}\enlaceqr{#1}\end{minipage}\par\smallskip}
+
+% Espacio para responder
+\newcommand{\respuesta}[1][2.2cm]{\par\noindent\rule{0pt}{\dimexpr #1*22/10\relax}\par}% espacio en blanco para escribir a mano
+\newcommand{\hueco}[1][2.2cm]{\par\noindent\begin{tcolorbox}[colback=white,colframe=xgrey!45,boxrule=0.4pt,arc=2pt,height=#1]\end{tcolorbox}}
+\newcommand{\linea}{\rule[-2pt]{3cm}{0.4pt}}
+\newcommand{\lineacorta}{\rule[-2pt]{1.6cm}{0.4pt}}
+
+% Menús de la aplicación (en las gafas y en el ordenador)
+\newcommand{\menu}[1]{\textsf{\small\color{xteal!80!black}«#1»}}
+\newcommand{\vecT}{\ensuremath{\textcolor{xT}{\mathbf T}}}
+\newcommand{\vecN}{\ensuremath{\textcolor{xN}{\mathbf N}}}
+\newcommand{\vecB}{\ensuremath{\textcolor{xB}{\mathbf B}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dec}[2]{#1{,}#2}
+
+% Cabecera de portada
+\newcommand{\portada}[2]{%
+  \begin{tcolorbox}[enhanced,colback=xteal,colframe=xteal,coltext=white,arc=4pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
+  {\small\bfseries PID XR-EDU · Universidad de Granada · \curso}\par\vspace{2pt}
+  {\LARGE\bfseries #1}\par\vspace{3pt}
+  {\large #2}\par\vspace{2pt}
+  {\small \asignatura\ · Grado en Estudios de Arquitectura · ETS de Arquitectura}
+  \end{tcolorbox}}
+
+% ---------- Portada y equipo de los cuadernos por modelos ----------
+\definecolor{xrblue}{HTML}{4659DC}\definecolor{xrmag}{HTML}{B90C64}\definecolor{xred}{HTML}{CB2C30}
+\newcommand{\xrlogo}{{\sffamily\bfseries\color{xrblue}XR\color{xrmag}-EDU}}
+\newcommand{\portadamodelo}[1]{%
+  \thispagestyle{empty}%
+  \noindent{\color{xred}\rule{\linewidth}{2.2pt}}\par\vspace{6pt}
+  \noindent{\small\scshape\color{xgrey} Proyecto de innovación docente \xrlogo\ · Universidad de Granada\hfill \curso}\par\vspace{26pt}
+  \noindent{\fontsize{24}{29}\selectfont\color{xteal}\textbf{Curvas y superficies}\ \mdseries\color{xink}en realidad mixta}\par\vspace{12pt}
+  \noindent{\color{xred!50}\rule{0.35\linewidth}{0.8pt}}\par\vspace{10pt}
+  \noindent{\large Cuaderno de actividades\quad{\color{xgrey}·}\quad\textbf{Modelo #1}}\par\vspace{4pt}
+  \noindent{\small\color{xgrey}\asignatura\ · Grado en Estudios de Arquitectura · Bloques II y III}\par\vspace{10pt}
+  \noindent{\raisebox{-0.2em}{\scalebox{1.15}{\iconprofe}}\ \ M. I. Berenguer}\par\vspace{16pt}}
+\newcommand{\lineanombre}{\rule[-3pt]{\linewidth}{0.3pt}}
+\newcommand{\equipo}{%
+  \begin{tcolorbox}[enhanced,colback=white,colframe=xred!35,boxrule=0.6pt,arc=4pt,left=10pt,right=10pt,top=8pt,bottom=10pt,
+    title={\scshape Equipo},fonttitle=\bfseries\small,coltitle=xteal,colbacktitle=xtealsoft,attach boxed title to top left={xshift=10pt,yshift=-8pt},boxed title style={colframe=xred!35,boxrule=0.6pt,arc=3pt}]
+  \vspace{4pt}{\small Nombre del equipo}\par\vspace{8pt}\lineanombre\par\vspace{12pt}
+  {\small Integrantes}\par\vspace{2pt}
+  \begin{tabularx}{\linewidth}{@{}X@{\hspace{18pt}}X@{}}
+  \rule{0pt}{20pt}\lineanombre & \lineanombre\\
+  \rule{0pt}{20pt}\lineanombre & \lineanombre\\
+  \rule{0pt}{20pt}\lineanombre & \lineanombre\\
+  \rule{0pt}{20pt}\lineanombre & \lineanombre\\
+  \end{tabularx}
+  \end{tcolorbox}}
+
+% ---------- Licencia de los materiales ----------
+\newcommand{\licencia}{%
+  \par\vfill\noindent{\color{xgrey!60}\rule{\linewidth}{0.4pt}}\par\smallskip
+  \noindent\begin{minipage}[c]{2.4cm}\IfFileExists{doclicense-CC-by-nc-sa-88x31.pdf}{\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es}{\includegraphics[width=2.2cm]{doclicense-CC-by-nc-sa-88x31.pdf}}}{\textbf{CC BY-NC-SA}}\end{minipage}%
+  \begin{minipage}[c]{\dimexpr\linewidth-2.4cm}\scriptsize\color{xgrey}
+  © 2026 M. Isabel Berenguer. Este material se distribuye bajo licencia
+  \href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es}{Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)}:
+  puedes copiarlo y adaptarlo citando la autoría, sin fines comerciales y compartiéndolo con la misma licencia.
+  La aplicación es software libre (licencia MIT).
+  \end{minipage}\par}
+\endinput
+

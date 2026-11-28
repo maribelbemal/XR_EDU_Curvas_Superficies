@@ -1,0 +1,10 @@
+{
+  "name": "xr-edu-curvas-superficies",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8000 --directory docs"
+  }
+}

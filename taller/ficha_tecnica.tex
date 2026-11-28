@@ -1,0 +1,87 @@
+\documentclass[10pt]{article}
+\usepackage{xredu}
+\geometry{margin=1.6cm,top=1.8cm,bottom=1.6cm}
+\fancyhead[L]{\small\color{xgrey}Taller XR-EDU · Ficha técnica de validación geométrica}
+\renewcommand{\arraystretch}{2.0}\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\renewcommand{\respuesta}[1][2.2cm]{\par\noindent\begin{tcolorbox}[enhanced,colback=white,colframe=xgrey!45,boxrule=0.4pt,arc=2pt,height=#1,before skip=3pt,after skip=5pt]\end{tcolorbox}}
+\begin{document}
+\thispagestyle{fancy}
+\begin{tcolorbox}[colback=xteal,colframe=xteal,coltext=white,arc=3pt,left=8pt,top=4pt,bottom=4pt]
+{\Large\bfseries Ficha técnica de validación geométrica}\hfill{\small\curso}\\
+{\small \asignatura\ · Bloques II y III · Máximo 2 páginas · Entrega por PRADO}
+\end{tcolorbox}
+
+\begin{tabularx}{\linewidth}{@{}l X l l@{}}
+\textbf{Subgrupo n.º} \lineacorta & \textbf{Integrantes:} \hrulefill & \textbf{Fecha} & \lineacorta\\
+\end{tabularx}
+
+\textbf{Instrucciones.} Para cada elemento, escribe tu \textbf{predicción analítica} (con el cálculo resumido), lo que \textbf{observaste} en la aplicación y si \textbf{coinciden}. Si no coinciden, explica por qué. Pega al menos \textbf{dos capturas} de la aplicación: en el ordenador, botón de descarga (flecha hacia abajo) de la barra de la derecha. Si quieres, añade también el enlace que copia el botón \menu{Enlace}. Puedes rellenar esta plantilla a mano o en el ordenador.
+
+\section*{1. Curvas (Bloques II y III)}
+\begin{tabularx}{\linewidth}{|p{4.4cm}|X|X|c|}
+\hline\rowcolor{xtealsoft}
+\textbf{Elemento} & \textbf{Cálculo analítico} & \textbf{Aplicación} & \textbf{¿Coincide?}\\\hline
+Folium $x^3+y^3=3xy$ en $\left(\frac32,\frac32\right)$: rectas tangente y normal & & & \\\hline
+Viviani en $(1,1,\sqrt2)$: $\nabla F\times\nabla G$ y plano normal & & & \\\hline
+Cicloide: longitud de un arco & & & \\\hline
+\end{tabularx}
+
+\section*{2. Secciones de cuádricas}
+\begin{tabularx}{\linewidth}{|p{3.6cm}|X|X|c|}
+\hline\rowcolor{xtealsoft}
+\textbf{Superficie y plano} & \textbf{Sección y cónica predicha} & \textbf{Observado} & \textbf{¿Coincide?}\\\hline
+$z=x^2-y^2$, \ $z=k$ & & & \\\hline
+$x^2+y^2=z^2$, \ $z=0{,}5x+1$ & & & \\\hline
+$x^2+y^2=z^2$, \ $z=2x$ & & & \\\hline
+\end{tabularx}
+\textbf{Conclusión:} ¿cuándo aparece una cónica degenerada?
+\respuesta[1.1cm]
+
+\section*{3. Plano tangente y recta normal: elipsoide $\frac{x^2}{9}+\frac{y^2}{4}+z^2=1$ en $P=(2,1,z_0)$, $z_0>0$}
+\begin{tabularx}{\linewidth}{|l|X|X|}
+\hline\rowcolor{xtealsoft}
+ & \textbf{Cálculo analítico} & \textbf{Aplicación}\\\hline
+$z_0$ \ y \ $\nabla F(P)$ & & \\\hline
+Plano tangente y recta normal & & \\[6pt]\hline
+\end{tabularx}
+
+\newpage
+\section*{4. Superficie parametrizada: esfera de radio 2 en $(u_0,v_0)=(\pi/3,\pi/4)$}
+\begin{tabularx}{\linewidth}{|l|X|X|}
+\hline\rowcolor{xtealsoft}
+ & \textbf{Cálculo analítico} & \textbf{Aplicación}\\\hline
+$\varphi_u$, \ $\varphi_v$, \ $\varphi_u\times\varphi_v$ & & \\\hline
+Elemento de área y área de la esfera & & \\\hline
+\end{tabularx}
+¿Qué curvas son $u=u_0$ y $v=v_0$? ¿Qué ocurre en el polo $u=0$ y por qué?
+\respuesta[1.1cm]
+
+\section*{5. Triedro de Frenet de la hélice $\;\alpha(t)=(2\cos t,\ 2\sin t,\ t/2)$ en $t=\pi/2$}
+\begin{tabularx}{\linewidth}{|l|X|X|}
+\hline\rowcolor{xtealsoft}
+ & \textbf{Cálculo analítico} & \textbf{Aplicación}\\\hline
+$\vecT$, \ $\vecN$, \ $\vecB$ & & \\\hline
+$\kappa$ \ y \ $\tau$ & & \\\hline
+Planos osculador, normal y rectificante & & \\[6pt]\hline
+\end{tabularx}
+\textbf{Experimentos:} ¿qué ocurre con $\tau$ y con el plano osculador si $b=0$? ¿Y si $b<0$?
+\respuesta[1.2cm]
+
+\section*{6. Evidencias (capturas de la aplicación)}
+\begin{minipage}[t]{0.49\linewidth}
+\begin{tcolorbox}[colback=white,colframe=xgrey!45,boxrule=0.4pt,height=3.6cm,valign=center,halign=center]
+{\color{xgrey}\small Captura 1 (por ejemplo, una familia de secciones)}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\begin{tcolorbox}[colback=white,colframe=xgrey!45,boxrule=0.4pt,height=3.6cm,valign=center,halign=center]
+{\color{xgrey}\small Captura 2 (por ejemplo, los planos del triedro)}
+\end{tcolorbox}
+\end{minipage}
+
+\section*{7. Conclusión del subgrupo}
+¿Qué aprendisteis al \emph{ver} los resultados que no habíais visto solo con el cálculo? (3--4 líneas)
+\respuesta[2.0cm]
+\licencia
+\end{document}
