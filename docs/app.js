@@ -8,6 +8,7 @@ import * as G from './geometry.mjs';
 import * as S from './symbolic.mjs';
 import {buildUSDZ,splitByColor} from './usdz.mjs';
 import {ACTIVIDADES} from './actividades.mjs';
+import * as HJ from './hoja.mjs';
 import {PRESETS,MODE_LABEL,paramDefault} from './presets.mjs';
 
 const $=id=>document.getElementById(id);
@@ -87,7 +88,7 @@ function drawSurface(mvp){const s=state.surface;if(!s?.count)return;
   if(s.indices){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,s.indices);gl.drawElements(gl.TRIANGLES,s.count,gl.UNSIGNED_SHORT,0);}
   else gl.drawArrays(gl.TRIANGLES,0,s.count);}
 function drawScene(mvp){
-  if(state.grid){gl.disable(gl.DEPTH_TEST);drawLines(state.gridBuffer,mvp,isFlat()?.9:state.mode==='camera'?.65:isLight()?.8:.52);gl.enable(gl.DEPTH_TEST);}
+  if(state.grid){gl.disable(gl.DEPTH_TEST);drawLines(state.gridBuffer,mvp,isFlat()&&state.mode!=='hoja'?.9:state.mode==='camera'||state.mode==='hoja'?.65:isLight()?.8:.52);gl.enable(gl.DEPTH_TEST);}
   if(state.type==='curve'||state.type==='icurve'||state.type==='scurve')drawColored(state.curveMesh,mvp);
   else{
     if(state.style!=='wire')drawSurface(mvp);
@@ -533,7 +534,7 @@ function buildTickLabels(){
   for(const l of state.tickLabels||[]){const d=document.createElement('span');d.className='tick-label'+(l.axis?' axis':'');d.textContent=l.text;box.append(d);l.el=d;}
 }
 function placeTickLabels(vp){
-  const box=$('tick-labels'),flat=isFlat()&&state.axes;box.hidden=!flat;if(!flat)return;
+  const box=$('tick-labels'),flat=isFlat()&&state.axes&&state.mode!=='hoja';box.hidden=!flat;if(!flat)return;
   const w=canvas.clientWidth,h=canvas.clientHeight;
   for(const l of state.tickLabels||[]){
     const p=G.transformPoint(vp,l.p);const x=(p[0]*.5+.5)*w+l.dx,y=(1-(p[1]*.5+.5))*h+l.dy;
@@ -968,7 +969,7 @@ function renderPresets(){
   const box=$('presets');box.replaceChildren();
   PRESETS[presetKey(state.type)].forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name;b.addEventListener('click',()=>applyPreset(state.type,i));box.append(b);});
 }
-function updateHelp(){if(state.xrSession||state.mode==='camera')return;$('stage-help').textContent=isFlat()?'Arrastra para desplazar · Usa la rueda para acercar · Doble clic para elegir un punto':HELP_3D;}
+function updateHelp(){if(state.xrSession||state.mode==='camera'||state.mode==='hoja')return;$('stage-help').textContent=isFlat()?'Arrastra para desplazar · Usa la rueda para acercar · Doble clic para elegir un punto':HELP_3D;}
 function updateVisibility(){
   syncPickers();updateHelp();
   const t=state.type;
@@ -1085,14 +1086,14 @@ function resetView(){state.yaw=2.27;state.pitch=isFlat()?1.2:.45;state.distance=
 $('reset-view').addEventListener('click',resetView);
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('pointerdown',e=>{if(state.xrSession)return;state.pointer={id:e.pointerId,x:e.clientX,y:e.clientY,button:e.button};canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener('pointermove',e=>{const p=state.pointer;if(!p||p.id!==e.pointerId)return;
+canvas.addEventListener('pointermove',e=>{const p=state.pointer;if(!p||p.id!==e.pointerId||state.mode==='hoja')return;
   const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
   if(isFlat()){const k=2*state.zoom2d/canvas.clientHeight;state.target[0]-=dx*k;state.target[2]-=dy*k;return;}
   if(p.button===2||e.shiftKey){const s=state.distance*.0016;state.target[0]-=dx*s*Math.cos(state.yaw);state.target[2]+=dx*s*Math.sin(state.yaw);state.target[1]+=dy*s;}
   else{state.yaw-=dx*.008;state.pitch=Math.max(-1.2,Math.min(1.45,state.pitch+dy*.008));}
 });
 for(const t of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(t,()=>state.pointer=null);
-canvas.addEventListener('wheel',e=>{e.preventDefault();if(isFlat()){state.zoom2d=Math.max(.25,Math.min(8,state.zoom2d*Math.exp(e.deltaY*.001)));return;}state.distance=Math.max(1.2,Math.min(19,state.distance*Math.exp(e.deltaY*.001)));},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();if(state.mode==='hoja')return;if(isFlat()){state.zoom2d=Math.max(.25,Math.min(8,state.zoom2d*Math.exp(e.deltaY*.001)));return;}state.distance=Math.max(1.2,Math.min(19,state.distance*Math.exp(e.deltaY*.001)));},{passive:false});
 canvas.addEventListener('dblclick',e=>{
   if(!state.lastVP)return;const rect=canvas.getBoundingClientRect();
   const x=(e.clientX-rect.left)/rect.width*2-1,y=1-(e.clientY-rect.top)/rect.height*2,inv=G.invertMat4(state.lastVP);if(!inv)return;
@@ -1151,7 +1152,8 @@ function frame(now){if(state.xrSession)return;resize();tickAnimation(now);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   let vp;
-  if(isFlat()){
+  if(state.mode==='hoja'){vp=hojaViewProjection();if(!vp){state.lastVP=null;$('tick-labels').hidden=true;requestAnimationFrame(frame);return;}}
+  else if(isFlat()){
     const a=canvas.width/canvas.height,hh=state.zoom2d,t=state.target;
     vp=mul(ortho(-hh*a,hh*a,-hh,hh,.1,40),lookAt([t[0],10,t[2]],[t[0],0,t[2]],[0,0,-1]));
   }else{
@@ -1162,8 +1164,8 @@ function frame(now){if(state.xrSession)return;resize();tickAnimation(now);
   state.lastVP=vp;drawScene(vp);requestAnimationFrame(frame);
 }
 
-async function stopCamera(){if(state.cameraStream){state.cameraStream.getTracks().forEach(track=>track.stop());state.cameraStream=null;}video.srcObject=null;stage.classList.remove('camera-on');$('camera-badge').hidden=true;}
-function setMode(mode){state.mode=mode;$('view-3d').classList.toggle('active',mode==='3d');$('view-camera').classList.toggle('active',mode==='camera');}
+async function stopCamera(){if(state.cameraStream){state.cameraStream.getTracks().forEach(track=>track.stop());state.cameraStream=null;}video.srcObject=null;stage.classList.remove('camera-on','hoja-on');$('camera-badge').hidden=true;$('hoja-bar').hidden=true;hoja.pose=null;}
+function setMode(mode){state.mode=mode;$('view-3d').classList.toggle('active',mode==='3d');$('view-camera').classList.toggle('active',mode==='camera');$('view-hoja').classList.toggle('active',mode==='hoja');}
 const HELP_3D='Arrastra para girar · Usa la rueda para acercar · Botón derecho para desplazar · Doble clic para elegir un punto';
 $('view-3d').addEventListener('click',async()=>{await stopCamera();setMode('3d');$('stage-help').textContent=HELP_3D;});
 async function startCamera(deviceId){
@@ -1188,14 +1190,81 @@ async function startCamera(deviceId){
     showNotice('No se ha podido activar la cámara. Comprueba que has dado permiso y que ninguna otra aplicación la está usando.');setMode('3d');
   }
 }
+// ---- AR con hoja: la hoja impresa con cuatro marcadores es el origen de coordenadas ----
+const hoja={detector:null,pose:null,seen:0,f:null,fs:[],scale:.06,lift:false,busy:false,last:0,w:0,h:0,canvas:null,ctx:null};
+function loadScript(src){return new Promise((ok,ko)=>{const el=document.createElement('script');el.src=src;el.onload=ok;el.onerror=ko;document.head.append(el);});}
+async function loadAruco(){
+  if(window.AR?.Detector)return;
+  await loadScript('vendor/aruco/cv.js');await loadScript('vendor/aruco/aruco.js');
+}
+function hojaStatus(found){
+  const el=$('hoja-status');if(!el)return;
+  el.textContent=found?'● Hoja detectada':'○ Buscando la hoja… apunta a los cuatro cuadrados';el.classList.toggle('ok',!!found);
+}
+async function startHoja(){
+  if(!navigator.mediaDevices?.getUserMedia){showNotice('Para usar la cámara, abre la página en Chrome, Edge o Safari.');return;}
+  try{
+    await loadAruco();
+    await stopCamera();
+    if(state.xrSession)state.xrSession.end();
+    let s;
+    try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});}
+    catch{s=await navigator.mediaDevices.getUserMedia({video:true,audio:false});}
+    state.cameraStream=s;video.srcObject=s;await video.play();
+    if(!hoja.detector)hoja.detector=new window.AR.Detector({dictionaryName:HJ.SHEET.dictionary,maxHammingDistance:5});
+    hoja.pose=null;hoja.seen=0;hoja.f=null;hoja.fs=[];
+    stage.classList.add('camera-on','hoja-on');$('hoja-bar').hidden=false;hojaStatus(false);setMode('hoja');
+    $('stage-help').textContent='Pon la hoja sobre la mesa y apunta con la cámara: la figura sale del centro de la hoja · doble toque para elegir un punto';
+    s.getVideoTracks()[0]?.addEventListener('ended',()=>{stopCamera();setMode('3d');});
+  }catch(e){
+    showNotice('No se ha podido activar la cámara. Comprueba que has dado permiso y que ninguna otra aplicación la está usando.');stopCamera();setMode('3d');
+  }
+}
+function hojaDetect(now){
+  if(video.readyState<2||now-hoja.last<Math.max(40,1.6*(hoja.cost||0)))return;hoja.last=now;
+  const vw=video.videoWidth,vh=video.videoHeight;if(!vw||!vh)return;
+  const k=Math.min(1,640/Math.max(vw,vh)),w=Math.round(vw*k),h=Math.round(vh*k);
+  if(!hoja.canvas){hoja.canvas=document.createElement('canvas');hoja.ctx=hoja.canvas.getContext('2d',{willReadFrequently:true});}
+  if(hoja.canvas.width!==w||hoja.canvas.height!==h){hoja.canvas.width=w;hoja.canvas.height=h;hoja.f=null;hoja.fs=[];}
+  hoja.w=w;hoja.h=h;
+  hoja.ctx.drawImage(video,0,0,w,h);
+  let markers=[];const t0=performance.now();try{markers=hoja.detector.detect(hoja.ctx.getImageData(0,0,w,h));}catch{}
+  hoja.cost=.8*(hoja.cost||0)+.2*(performance.now()-t0);
+  const c=HJ.correspondences(markers);
+  if(c.ids.length){
+    const H=HJ.homography(c.obj,c.img);
+    if(H&&HJ.reprojectionError(H,c.obj,c.img)<4){
+      if(c.ids.length>=2){const fe=HJ.focalFromHomography(H,w/2,h/2);
+        if(fe&&fe>.45*Math.max(w,h)&&fe<2.2*Math.max(w,h)){hoja.fs.push(fe);if(hoja.fs.length>40)hoja.fs.shift();
+          if(hoja.fs.length>=8){const a=[...hoja.fs].sort((x,y)=>x-y);hoja.f=a[a.length>>1];}}}
+      const f=hoja.f||.85*Math.max(w,h);
+      const p0=HJ.poseFromHomography(H,f,w/2,h/2);
+      if(p0){const p=HJ.refinePose(p0,c.obj,c.img,f,w/2,h/2,4);
+        hoja.pose=HJ.blendPose(hoja.pose,p,hoja.pose?.5:1);hoja.seen=now;hojaStatus(true);return;}
+    }
+  }
+  if(now-hoja.seen>900){if(hoja.pose)hojaStatus(false);hoja.pose=null;}
+}
+function hojaViewProjection(){
+  const now=performance.now();hojaDetect(now);
+  if(!hoja.pose)return null;
+  const f=hoja.f||.85*Math.max(hoja.w,hoja.h);
+  const P=HJ.cameraProjection(f,hoja.w,hoja.h,canvas.width,canvas.height,.005,10);
+  const M=HJ.sheetModelMatrix(hoja.scale,hoja.lift?1.25*hoja.scale:0);
+  return HJ.mul4(P,HJ.mul4(HJ.viewFromPose(hoja.pose),M));
+}
+$('view-hoja').addEventListener('click',()=>{if(state.mode==='hoja'){stopCamera();setMode('3d');$('stage-help').textContent=HELP_3D;}else startHoja();});
+$('hoja-size-minus').addEventListener('click',()=>{hoja.scale=Math.max(.025,hoja.scale/1.2);});
+$('hoja-size-plus').addEventListener('click',()=>{hoja.scale=Math.min(.16,hoja.scale*1.2);});
+$('hoja-lift').addEventListener('click',()=>{hoja.lift=!hoja.lift;$('hoja-lift').textContent=hoja.lift?'Bajar al papel':'Subir figura';});
 $('view-camera').addEventListener('click',()=>{let id=null;try{id=localStorage.getItem('xredu-camera');}catch{}startCamera(id);});
 $('camera-select').addEventListener('change',e=>startCamera(e.target.value));
 $('save-image').addEventListener('click',()=>{
   const c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;
   const cx=c.getContext('2d');cx.fillStyle=BG_FILL[state.background||'dark'];cx.fillRect(0,0,c.width,c.height);
-  if(state.mode==='camera'&&video.readyState>=2){const vw=video.videoWidth,vh=video.videoHeight;
+  if((state.mode==='camera'||state.mode==='hoja')&&video.readyState>=2){const vw=video.videoWidth,vh=video.videoHeight;
     const scale=Math.max(c.width/vw,c.height/vh),w=vw*scale,h=vh*scale;
-    cx.save();cx.translate(c.width,0);cx.scale(-1,1);cx.drawImage(video,(c.width-w)/2,(c.height-h)/2,w,h);cx.restore();}
+    cx.save();if(state.mode==='camera'){cx.translate(c.width,0);cx.scale(-1,1);}cx.drawImage(video,(c.width-w)/2,(c.height-h)/2,w,h);cx.restore();}
   cx.drawImage(canvas,0,0);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='xr-edu-captura.png';a.click();
 });
 

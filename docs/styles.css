@@ -449,3 +449,11 @@ body.sec-surfaces .surface-tabs,body.sec-surfaces #psub-tabs{display:none!import
 .home-license{font-size:11px;line-height:1.5;color:var(--muted);text-align:center;margin:10px auto 0;max-width:620px}
 .home-license a{color:inherit;text-decoration:underline}
 .fr-extra-sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+.stage-wrap.hoja-on #camera-video{transform:none}
+.hoja-bar{position:absolute;top:66px;left:31px;right:90px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#10232ddd;padding:7px 10px;color:#dff7fb;border:1px solid #406b66;border-radius:8px;font-size:11px;z-index:5}
+.hoja-bar[hidden]{display:none}
+.hoja-bar button{height:26px;min-width:26px;padding:0 9px;margin:0;border-radius:6px;border:1px solid #406b66;background:#10232d;color:#dff7fb;font-size:12px;cursor:pointer}
+.hoja-bar a{color:#7fe3c5;font-size:11px}
+.hoja-ctrl{display:inline-flex;align-items:center;gap:4px}
+.hoja-status{color:#ffd28a;font-weight:600}.hoja-status.ok{color:#7fe3c5}
+@media(max-width:650px){.hoja-bar{top:44px;left:10px;right:64px;font-size:10px;gap:6px;padding:6px 8px}}
