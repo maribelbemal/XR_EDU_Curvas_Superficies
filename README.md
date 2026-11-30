@@ -73,7 +73,7 @@ El botón **Enlace** copia la dirección de la vista actual, con el objeto, el p
 
 La vista **AR tarjeta** coloca la figura encima de una tarjeta impresa que el alumno sostiene en la mano: si mueve o gira la mano, la figura se mueve con ella. Funciona en el navegador de Android, de iPhone y del ordenador (con su cámara), sin instalar nada.
 
-1. Imprime `docs/tarjetas_ar.pdf` (también en `taller/pdf/`) a tamaño real y recorta las tarjetas. Cada cuadrado negro debe medir 6 cm.
+1. Imprime `docs/tarjetas_ar.pdf` (también en `taller/pdf/`) a tamaño real y recorta las tarjetas (salen 20 por hoja). Cada cuadrado negro debe medir 4 cm.
 2. Pulsa **AR tarjeta** y pon la tarjeta delante de la cámara, sin tapar el cuadrado negro con los dedos.
 3. Con **Tamaño − / +** cambias la escala de la figura.
 

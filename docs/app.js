@@ -1191,7 +1191,7 @@ async function startCamera(deviceId){
   }
 }
 // ---- AR con tarjeta: el alumno sostiene una tarjeta con un marcador y la figura la sigue ----
-const tarjeta={detector:null,pose:null,seen:0,f:null,fs:[],scale:.03,busy:false,last:0,w:0,h:0,canvas:null,ctx:null};
+const tarjeta={detector:null,pose:null,seen:0,f:null,fs:[],scale:.025,busy:false,last:0,w:0,h:0,canvas:null,ctx:null};
 function loadScript(src){return new Promise((ok,ko)=>{const el=document.createElement('script');el.src=src;el.onload=ok;el.onerror=ko;document.head.append(el);});}
 async function loadAruco(){
   if(window.AR?.Detector)return;

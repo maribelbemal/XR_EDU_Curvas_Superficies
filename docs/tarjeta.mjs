@@ -4,7 +4,7 @@
 
 export const SHEET={
   dictionary:'ARUCO_MIP_36h12',
-  side:0.060,                        // lado del cuadrado negro (6 cm)
+  side:0.040,                        // lado del cuadrado negro (4 cm)
   centers:{0:[0,0]}
 };
 

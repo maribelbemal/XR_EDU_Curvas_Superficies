@@ -13,7 +13,7 @@ const dic=new AR.Dictionary(Hj.SHEET.dictionary);
 
 function sheetVal(x,y){
   const a=Hj.SHEET.side,m=a/8;
-  if(Math.abs(x)>0.045||Math.abs(y)>0.05)return 110;   // mano o fondo
+  if(Math.abs(x)>a/2+0.006||Math.abs(y)>a/2+0.008)return 110;   // mano o fondo
   const u=(x+a/2)/m,v=(a/2-y)/m;
   if(u>=0&&u<8&&v>=0&&v<8){
     const i=Math.floor(v),j=Math.floor(u);
@@ -62,7 +62,7 @@ for(const c of cases){
     const p=Hj.refinePose(Hj.poseFromHomography(Hm,f,W/2,H/2),corr.obj,corr.img,f,W/2,H/2);
     const rerr=Math.max(...p.R.map((v,i)=>Math.abs(v-R[i])));
     const terr=Math.hypot(...p.t.map((v,i)=>v-t[i]));
-    assert.ok(rerr<0.03,'rotación '+rerr);
+    assert.ok(rerr<0.05,'rotación '+rerr);  // unos 3°: de frente, un marcador pequeño da menos precisión angular
     assert.ok(terr<0.01,'traslación '+terr);
   });
 }
@@ -72,7 +72,7 @@ test('la matriz final lleva el origen de la escena al centro de la tarjeta en la
   const P=Hj.cameraProjection(f,W,H,W,H),V=Hj.viewFromPose({R,t}),M=Hj.sheetModelMatrix(.06);
   const mvp=Hj.mul4(P,Hj.mul4(V,M));
   const clip=[0,1,2,3].map(i=>mvp[12+i]);const ndc=[clip[0]/clip[3],clip[1]/clip[3]];
-  // centro de la hoja en la imagen: proyección de t
+  // centro de la tarjeta en la imagen: proyección de t
   const u=f*t[0]/t[2]+W/2,v=f*t[1]/t[2]+H/2;
   assert.ok(Math.abs((ndc[0]+1)/2*W-u)<1e-3);
   assert.ok(Math.abs((1-ndc[1])/2*H-v)<1e-3);
