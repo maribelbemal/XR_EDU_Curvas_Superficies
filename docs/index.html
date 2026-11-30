@@ -314,7 +314,7 @@
           <button class="dock-btn mode active" id="view-3d" type="button" title="Vista 3D en el ordenador"><span class="ico">◫</span><small>3D</small></button>
           <button class="dock-btn mode xr" id="view-xr" type="button" title="Realidad mixta: ábrela en el navegador de las gafas (Meta Quest Browser)"><span class="ico">◈</span><small>Gafas</small></button>
           <button class="dock-btn mode" id="view-armobile" type="button" title="Realidad aumentada en el móvil: la figura sobre la mesa, vista con la cámara"><span class="ico">▣</span><small>AR móvil</small></button>
-          <button class="dock-btn mode" id="view-hoja" type="button" title="Realidad aumentada con la hoja impresa: la figura sale del centro de la hoja (móvil u ordenador con cámara)"><span class="ico">▦</span><small>AR hoja</small></button>
+          <button class="dock-btn mode" id="view-tarjeta" type="button" title="Realidad aumentada con una tarjeta impresa en la mano: la figura se coloca encima y la sigue (móvil u ordenador con cámara)"><span class="ico">▦</span><small>AR tarjeta</small></button>
           <button class="dock-btn mode" id="view-camera" type="button" title="La figura sobre la imagen de la webcam"><span class="ico">◎</span><small>Webcam</small></button>
           <hr class="dock-sep" />
           <button class="dock-btn" type="button" id="reset-view" title="Restablecer vista" aria-label="Restablecer vista"><span class="ico">⟲</span></button>
@@ -322,11 +322,10 @@
           <button class="dock-btn" type="button" id="save-image" title="Guardar captura PNG" aria-label="Guardar captura PNG"><span class="ico">⇩</span></button>
         </div>
         <div class="camera-badge" id="camera-badge" hidden>● CÁMARA ACTIVA · LA FIGURA NO SE ANCLA AL ESPACIO <label class="cam-pick">Cámara: <select id="camera-select" aria-label="Elegir cámara"></select></label></div>
-        <div class="hoja-bar" id="hoja-bar" hidden>
-          <span class="hoja-status" id="hoja-status">○ Buscando la hoja…</span>
-          <span class="hoja-ctrl">Tamaño <button type="button" id="hoja-size-minus" aria-label="Más pequeña">−</button><button type="button" id="hoja-size-plus" aria-label="Más grande">+</button></span>
-          <button type="button" id="hoja-lift">Subir figura</button>
-          <a href="hoja_referencia.pdf" target="_blank" rel="noopener">Hoja para imprimir (PDF)</a>
+        <div class="tarjeta-bar" id="tarjeta-bar" hidden>
+          <span class="tarjeta-status" id="tarjeta-status">○ Buscando la tarjeta…</span>
+          <span class="tarjeta-ctrl">Tamaño <button type="button" id="tarjeta-size-minus" aria-label="Más pequeña">−</button><button type="button" id="tarjeta-size-plus" aria-label="Más grande">+</button></span>
+          <a href="tarjetas_ar.pdf" target="_blank" rel="noopener">Tarjetas para imprimir (PDF)</a>
         </div>
         <div id="notice" class="notice" hidden role="alert"></div>
       </div>

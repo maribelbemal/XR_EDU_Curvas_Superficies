@@ -40,7 +40,7 @@ Cada objeto tiene sus herramientas:
 
 Los cálculos (derivadas en general y su valor en el punto) **solo se muestran si se marca «Comprobar mis cálculos»**, para que el alumnado calcule primero y compruebe después.
 
-En la barra vertical de la derecha del dibujo están las vistas **3D**, **Gafas** (realidad mixta en las Meta Quest 3), **AR móvil**, **AR hoja** (con la hoja impresa) y **Webcam**, y los botones para recentrar, copiar el **Enlace** a la vista actual y guardar una imagen.
+En la barra vertical de la derecha del dibujo están las vistas **3D**, **Gafas** (realidad mixta en las Meta Quest 3), **AR móvil**, **AR tarjeta** (con una tarjeta impresa en la mano) y **Webcam**, y los botones para recentrar, copiar el **Enlace** a la vista actual y guardar una imagen.
 
 Se mantiene todo lo que hacía la versión anterior (**Surface Lab**): menú 3D en las gafas, teclado matemático, rotación, desplazamiento y escala con los mandos, detección de mesa o suelo, sombra virtual, ajuste automático del tamaño a la mesa, webcam en el ordenador y capturas PNG. En el ordenador el fondo es blanco por defecto; con el selector «Fondo» se puede cambiar a gris claro u oscuro.
 
@@ -69,15 +69,15 @@ El botón **Enlace** copia la dirección de la vista actual, con el objeto, el p
 - **Android (Chrome):** pulsa **AR móvil**, mueve el móvil hacia la mesa y tócala cuando aparezca el círculo. Un dedo gira la figura y dos dedos cambian su tamaño. **☰ Menú y herramientas** abre el menú sin salir de la cámara.
 - **iPhone (Safari):** pulsa **AR móvil** y se abre la vista de realidad aumentada de Apple con la figura fija y las herramientas que estuvieran activadas.
 
-## AR con hoja impresa
+## AR con tarjeta
 
-La vista **AR hoja** usa una hoja de referencia impresa como origen de coordenadas: la figura sale del punto O de la hoja y se queda anclada a ella aunque se mueva la hoja o el móvil. Funciona en el navegador de Android, de iPhone y del ordenador (con su cámara), sin instalar nada.
+La vista **AR tarjeta** coloca la figura encima de una tarjeta impresa que el alumno sostiene en la mano: si mueve o gira la mano, la figura se mueve con ella. Funciona en el navegador de Android, de iPhone y del ordenador (con su cámara), sin instalar nada.
 
-1. Imprime `docs/hoja_referencia.pdf` (también en `taller/pdf/`) a tamaño real, en A4 apaisado. Cada cuadrado negro debe medir 5 cm.
-2. Pon la hoja plana sobre la mesa, pulsa **AR hoja** y apunta con la cámara. Basta con que se vea uno de los cuatro cuadrados, aunque con los cuatro la figura está más estable.
-3. Con **Tamaño − / +** cambias la escala y con **Subir figura** la levantas del papel.
+1. Imprime `docs/tarjetas_ar.pdf` (también en `taller/pdf/`) a tamaño real y recorta las tarjetas. Cada cuadrado negro debe medir 6 cm.
+2. Pulsa **AR tarjeta** y pon la tarjeta delante de la cámara, sin tapar el cuadrado negro con los dedos.
+3. Con **Tamaño − / +** cambias la escala de la figura.
 
-Los ejes x e y de la aplicación coinciden con los dibujados en la hoja. La detección usa [js-aruco2](https://github.com/damianofalcioni/js-aruco2) (licencia MIT, en `docs/vendor/aruco/`) y la hoja se genera con `taller/generar_hoja.py`.
+La detección usa [js-aruco2](https://github.com/damianofalcioni/js-aruco2) (licencia MIT, en `docs/vendor/aruco/`) y las tarjetas se generan con `taller/generar_tarjetas.py`.
 
 ## Publicar los cambios (GitHub Pages)
 

@@ -1,11 +1,11 @@
-// AR con hoja: la hoja impresa (A4 apaisado) con cuatro marcadores ArUco es el origen de coordenadas.
-// Coordenadas de la hoja en metros: origen en el centro, x hacia la derecha, y hacia el borde superior
-// de la hoja (lejos de quien la mira), z hacia arriba (perpendicular al papel).
+// AR con tarjeta: una tarjeta impresa con un marcador ArUco que el alumno sostiene en la mano.
+// La figura se ancla a la tarjeta y la sigue. Coordenadas de la tarjeta en metros: origen en el
+// centro del cuadrado, x hacia la derecha, y hacia el borde superior, z perpendicular al papel.
 
 export const SHEET={
   dictionary:'ARUCO_MIP_36h12',
-  side:0.050,                        // lado del cuadrado negro de cada marcador
-  centers:{0:[-0.105,0.065],1:[0.105,0.065],2:[0.105,-0.065],3:[-0.105,-0.065]}
+  side:0.060,                        // lado del cuadrado negro (6 cm)
+  centers:{0:[0,0]}
 };
 
 // Esquinas de un marcador en el orden en que las devuelve el detector: sup. izq., sup. der., inf. der., inf. izq.
@@ -14,7 +14,7 @@ export function markerCorners(id,sheet=SHEET){
   return [[c[0]-a,c[1]+a],[c[0]+a,c[1]+a],[c[0]+a,c[1]-a],[c[0]-a,c[1]-a]];
 }
 
-// Pares (punto de la hoja, punto de la imagen) a partir de los marcadores detectados.
+// Pares (punto de la tarjeta, punto de la imagen) a partir de los marcadores detectados.
 export function correspondences(markers,sheet=SHEET){
   const obj=[],img=[],ids=[];
   for(const m of markers||[]){
@@ -46,7 +46,7 @@ function solve(A,b){ // eliminación gaussiana con pivote parcial
   return M.map((r,i)=>r[n]/r[i]);
 }
 
-// Homografía H (3×3, por filas) que lleva puntos de la hoja a píxeles: [u v 1] ~ H [x y 1].
+// Homografía H (3×3, por filas) que lleva puntos de la tarjeta a píxeles: [u v 1] ~ H [x y 1].
 export function homography(obj,img){
   if(obj.length<4)return null;
   const no=normalizer(obj),ni=normalizer(img);
@@ -68,7 +68,7 @@ export function reprojectionError(H,obj,img){
 }
 
 // Estimación de la focal (en píxeles) a partir de H, con el punto principal en el centro de la imagen.
-// Solo es fiable si la hoja se ve inclinada; devuelve null en otro caso.
+// Solo es fiable si la tarjeta se ve inclinada; devuelve null en otro caso.
 export function focalFromHomography(H,cx,cy){
   const G=m3([1,0,-cx,0,1,-cy,0,0,1],H);
   const [h11,h12,,h21,h22,,h31,h32]=G;
@@ -89,8 +89,8 @@ function nearestRotation(R){ // iteración polar: R ← (R + R^{-T})/2
   return M;
 }
 
-// Pose de la cámara respecto de la hoja (convenio de visión: x derecha, y abajo, z hacia delante).
-// Devuelve R (3×3 por filas) y t tales que Pcam = R·Phoja + t.
+// Pose de la cámara respecto de la tarjeta (convenio de visión: x derecha, y abajo, z hacia delante).
+// Devuelve R (3×3 por filas) y t tales que Pcam = R·Ptarjeta + t.
 export function poseFromHomography(H,f,cx,cy){
   const Ki=[1/f,0,-cx/f,0,1/f,-cy/f,0,0,1],B=m3(Ki,H);
   let b1=[B[0],B[3],B[6]],b2=[B[1],B[4],B[7]],b3=[B[2],B[5],B[8]];
@@ -141,7 +141,7 @@ export function cameraProjection(f,w,h,cw,ch,near=.01,far=20){
   return new Float32Array([2*s*f/cw,0,0,0, 0,2*s*f/ch,0,0, 0,0,(far+near)*r,-1, 0,0,2*far*near*r,0]);
 }
 
-// Vista: de coordenadas de la hoja a coordenadas de cámara de WebGL (y arriba, z hacia atrás).
+// Vista: de coordenadas de la tarjeta a coordenadas de cámara de WebGL (y arriba, z hacia atrás).
 export function viewFromPose({R,t}){
   return new Float32Array([
     R[0],-R[3],-R[6],0,
@@ -150,7 +150,7 @@ export function viewFromPose({R,t}){
     t[0],-t[1],-t[2],1]);
 }
 
-// Modelo: la escena de la aplicación (x, y arriba = z matemática, z = −y matemática) sobre la hoja.
+// Modelo: la escena de la aplicación (x, y arriba = z matemática, z = −y matemática) sobre la tarjeta.
 // scale: metros por unidad de la escena; lift: altura del origen sobre el papel (en metros).
 export function sheetModelMatrix(scale,lift=0){
   const s=scale;
