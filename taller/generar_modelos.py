@@ -144,7 +144,7 @@ Porque entender la forma es tan importante como saber calcularla: cuando ves que
 
 ORGANIZACION = r"""
 \section*{Organización del taller}
-Trabajaréis en \textbf{equipos}, con \textbf{unas gafas por equipo}. Quien no lleve las gafas en ese momento sigue la actividad con su \textbf{móvil} (botón \menu{AR móvil}, que coloca la figura sobre la mesa a través de la cámara) o con el \textbf{ordenador} (vista en 3D). Así todo el equipo ve la figura a la vez.
+Trabajaréis en \textbf{equipos}, con \textbf{unas gafas por equipo}. Quien no lleve las gafas en ese momento sigue la actividad con su \textbf{móvil} (\menu{AR móvil}, con la figura sobre la mesa, o \menu{AR tarjeta}, sobre una tarjeta en la mano) o con el \textbf{ordenador} (vista en 3D). Así todo el equipo ve la figura a la vez.
 
 En las actividades verás dos iconos:\par\smallskip
 \begin{tabular}{@{}cl@{}}
@@ -163,7 +163,7 @@ GUIA = r"""
 \begin{minipage}[t]{0.70\linewidth}
 La aplicación funciona en el navegador de las gafas, del móvil y del ordenador:
 \begin{center}\url{\appurlraw}\end{center}
-\textbf{Cada actividad tiene un código QR}: escanéalo con el móvil y se abre el objeto con la herramienta ya preparada. En la barra de la derecha del dibujo eliges dónde verlo: \menu{3D} (en la pantalla), \menu{Gafas} (realidad mixta en las Meta Quest) o \menu{AR móvil} (sobre la mesa, con la cámara del móvil).
+\textbf{Cada actividad tiene un código QR}: escanéalo con el móvil y se abre el objeto con la herramienta ya preparada. En la barra de la derecha del dibujo eliges dónde verlo: \menu{3D} (en la pantalla), \menu{Gafas} (realidad mixta en las Meta Quest) , \menu{AR móvil} (sobre la mesa) o \menu{AR tarjeta} (sobre una tarjeta en la mano).
 \end{minipage}\hfill
 \begin{minipage}[t]{0.26\linewidth}\centering
 \vspace{2pt}\qrcode[height=2.6cm]{\appurlraw}\par{\scriptsize Página de inicio}
@@ -174,15 +174,14 @@ La aplicación funciona en el navegador de las gafas, del móvil y del ordenador
 \toprule
 Dónde & Cómo se maneja\\\midrule
 Gafas & Gatillo sobre un botón: pulsarlo. Gatillo mantenido sobre la figura: girarla. Botón lateral de agarre: desplazarla. Joystick: girar o cambiar el tamaño. Botón A o X: traer el menú delante de ti.\\
-Móvil (\menu{AR móvil}) & Toca la mesa cuando aparezca el círculo para colocar la figura. Un dedo: girarla. Dos dedos: acercarla o alejarla. \menu{☰ Menú y herramientas} abre el menú. En iPhone la figura se ve fija, con las herramientas que tuvieras activadas.\\
+Móvil (\menu{AR móvil}) & Toca la mesa cuando aparezca el círculo para colocar la figura. Un dedo: girarla. Dos dedos: acercarla o alejarla. \menu{☰ Menú y herramientas} abre el menú.\\
+Móvil (\menu{AR tarjeta}) & Sostén la tarjeta delante de la cámara sin tapar el cuadrado negro: la figura aparece encima y se mueve con ella. \menu{Tamaño − / +} cambia su tamaño.\\
 Ordenador & Arrastra para girar, rueda para acercar, doble clic para elegir un punto.\\\bottomrule
 \end{tabularx}
 
 \textbf{Cómo se elige el objeto.} La portada tiene dos entradas, \menu{Curvas} y \menu{Superficies}. En cada una eliges el tipo en un cuadro con dos columnas, \menu{Implícitas} y \menu{Parametrizadas}; en curvas, \menu{En el plano} o \menu{En el espacio}; en superficies parametrizadas, \menu{General}, \menu{Revolución}, \menu{Traslación} o \menu{Regladas}. Escribe las fórmulas como en cualquier programa: \texttt{x\^{}2}, \texttt{2*x}, \texttt{sin(t)}, \texttt{cos(t)}, \texttt{exp(x)}, \texttt{log(x)}, \texttt{sqrt(x)}, \texttt{pi}.
 
-\textbf{Herramientas.} Cada objeto tiene las suyas: rectas tangente y normal, vector tangente y plano normal, triedro de Frenet con sus rectas y planos, longitud de arco, plano de corte y familia de secciones, plano tangente y recta normal, curvas coordenadas y construcción de superficies. \menu{Comprobar mis cálculos} muestra las derivadas en general y su valor en el punto: \textbf{márcalo solo después de haber hecho tu cálculo}.
-
-Los ejes son \textcolor{xaxisx}{$x$ rojo}, \textcolor{xaxisy}{$y$ verde} y \textcolor{xaxisz}{$z$ azul}, con una marca en cada unidad.
+\textbf{Herramientas.} Cada objeto tiene las suyas: rectas tangente y normal, vector tangente y plano normal, triedro de Frenet con sus rectas y planos, longitud de arco, plano de corte y familia de secciones, plano tangente y recta normal, curvas coordenadas y construcción de superficies. \menu{Comprobar mis cálculos} muestra las derivadas en general y su valor en el punto: \textbf{márcalo solo después de haber hecho tu cálculo}. Los ejes son \textcolor{xaxisx}{$x$ rojo}, \textcolor{xaxisy}{$y$ verde} y \textcolor{xaxisz}{$z$ azul}, con una marca en cada unidad.
 """
 
 CIERRE = r"""
