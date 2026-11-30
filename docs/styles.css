@@ -34,7 +34,7 @@ label{display:block;font-size:12px;color:#c5d4de;font-weight:600;margin:0 0 10px
 .presets button:hover{background:#1a3641;border-color:#4fbbc3}
 .separator{height:1px;background:#263847;margin:25px 0}
 .section-title{font-size:12px;font-weight:700;margin:19px 0 12px}
-.hidden{display:none}
+.hidden{display:none!important}
 .params-section{margin-top:15px;padding-top:2px}
 .param-item{margin-bottom:12px}
 .field-head{display:flex;align-items:center;justify-content:space-between}
